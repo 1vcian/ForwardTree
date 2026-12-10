@@ -71,8 +71,10 @@ remembered branch back up the same way you walked it down.
 
 ## Install
 
-The store listings are being prepared. Until they are live, install it from a
-[release](https://github.com/1vcian/ForwardTree/releases/latest) or from a
+On Firefox, install it from
+[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/forward-tree/). The
+other store listings are being prepared: until they are live, install it from
+a [release](https://github.com/1vcian/ForwardTree/releases/latest) or from a
 clone of this repository.
 
 **Chrome, Edge, Brave, Vivaldi, Opera** (Chrome 123 or later)
@@ -86,13 +88,16 @@ clone of this repository.
 
 **Firefox** (147 or later)
 
+Install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/forward-tree/).
+To run a build of your own instead:
+
 1. Download `forward-tree-firefox-<version>.zip`, or run `npm run build` in a
    clone.
 2. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary
    Add-on** and pick the zip (or `dist/firefox/manifest.json`).
 
 Firefox removes a temporary add-on when it closes; a permanent install needs
-the signed add-on from addons.mozilla.org.
+the signed add-on from Firefox Add-ons.
 
 **Safari** (26.2 or later, on a Mac with Xcode)
 

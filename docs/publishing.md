@@ -109,11 +109,11 @@ uses: in a Manifest V3 extension it is non-persistent unless the manifest says
 otherwise, and saying `"persistent": false` only trades this warning for
 another one about that key.
 
-**The extension has not been run in Safari itself yet.** It passes its
-scenarios in WebKit's web-extension engine (`npm run test:webkit`), and the
-iOS app has been opened in the simulator; Safari's own toolbar, popup and
-settings around that engine have not been seen. Before a first submission,
-run the macOS scheme, enable the extension in Safari's settings, go through
+**Safari itself is tried by hand.** The extension passes its scenarios in
+WebKit's web-extension engine (`npm run test:webkit`), which is not Safari's
+own toolbar, popup and settings: version 1.0.0 was tried in Safari on a Mac
+and on an iPhone, and works in both. Before a submission, run the macOS
+scheme, enable the extension in Safari's settings, go through
 the scenario in the README with the extension's background console open, press
 the two shortcuts, check that the app's window says *On in Safari*, and do the
 same on an iPhone.

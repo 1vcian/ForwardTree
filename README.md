@@ -109,8 +109,8 @@ the signed add-on from Firefox Add-ons.
    Forward Tree under Extensions.
 
 The Safari build goes through its scenarios in WebKit's web-extension engine,
-the one Safari is built on, but it has not been tried in Safari itself yet, on
-macOS or iOS: see [Limits](#limits).
+the one Safari is built on, and has been tried by hand in Safari on a Mac and
+on an iPhone: see [Limits](#limits).
 
 The edition for the App Store (`npm run build:safari:store`) is the same
 extension without the links for supporting the project: there it is sold, for
@@ -209,11 +209,14 @@ extensions carries them to your other devices.
   Safari are that recent because the extension relies on the
   [Navigation API](https://developer.mozilla.org/docs/Web/API/Navigation_API)
   to recognise history entries.
-- **Safari itself has not been tested.** The extension converts, the macOS and
-  iOS apps compile, and the Safari build passes its scenarios in WebKit's
-  web-extension engine (`npm run test:webkit`), the one Safari is built on.
-  What Safari adds around that engine (its toolbar, its popup, its settings,
-  real key presses), on macOS and iOS, is unverified.
+- **Safari is tried by hand, not by the tests.** The Safari build passes its
+  scenarios in WebKit's web-extension engine (`npm run test:webkit`), the one
+  Safari is built on. Safari itself, around that engine, has been tried by
+  hand, on a Mac and on an iPhone, and the extension works in both.
+- **On an iPhone the button is one tap further.** Safari keeps the buttons of
+  extensions in the menu next to the address (the ⋯ button), and has no
+  keyboard shortcuts there. On a Mac and on an iPad the button is in the
+  toolbar.
 - **No hand-made order.** The settings sort by time or title; dragging branches
   into an order of your own is not offered, because a tab's branches change
   with every click.

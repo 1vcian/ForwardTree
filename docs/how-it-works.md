@@ -188,7 +188,7 @@ One source, three manifests. [`scripts/build.mjs`](../scripts/build.mjs) copies
 | Changing the shortcuts | on the browser's own page | from the settings page (`commands.update`) | not possible |
 | Badge text colour | set | set | not available |
 | Extra manifest keys | | add-on id, no data collection | |
-| Tested | in the browser | in the browser | in WebKit's extension engine, not in Safari itself |
+| Tested | in the browser | in the browser | in WebKit's extension engine, and by hand in Safari |
 
 For Safari, [`scripts/safari.sh`](../scripts/safari.sh) passes the build to
 Apple's `safari-web-extension-converter`, which wraps it in an Xcode project
@@ -196,8 +196,8 @@ with a macOS app and an iOS app. The app's window is ours
 ([`safari/`](../safari)): it says whether the extension is on, how to turn it
 on, and has a small tree to try. What Safari offers was read from
 [WebKit's interface definitions](https://github.com/WebKit/WebKit/tree/main/Source/WebKit/WebProcess/Extensions/Interfaces)
-and then checked in WebKit's extension engine; the extension has not been run
-in Safari itself yet.
+and then checked in WebKit's extension engine, and by hand in Safari on a Mac
+and on an iPhone.
 
 [`src/edition.js`](../src/edition.js) says whether a build asks for support.
 `scripts/build.mjs safari --store` writes the edition for the App Store, where
@@ -231,4 +231,5 @@ and coffee links out of the popup and the settings.
 
 That is Safari's engine without Safari around it. Safari itself has no
 automated test here: its extensions cannot be loaded without the signed app or
-a manual switch in Safari's settings.
+a manual switch in Safari's settings. It has been tried by hand instead, on a
+Mac and on an iPhone.

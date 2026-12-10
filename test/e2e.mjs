@@ -4,10 +4,13 @@
 //   npm run test:e2e              headless
 //   HEADFUL=1 npm run test:e2e    watch it happen
 //   LIKE_SAFARI=1 npm run test:e2e
-//       the same tests on a copy of the extension without the browser APIs
-//       that Safari lacks, so that the code written for Safari runs somewhere
+//       the same tests on a copy of the extension as it is in the Safari app
+//       of the App Store: without the browser APIs that Safari lacks, so that
+//       the code written for Safari runs somewhere, and without the support
+//       links, which that edition leaves out
 
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -17,10 +20,16 @@ import { startSite } from './site.mjs';
 
 const SOURCE = fileURLToPath(new URL('../src', import.meta.url));
 
-/** A copy of the extension in which the APIs Safari does not have are missing too. */
+/**
+ * A copy of the extension in which the APIs Safari does not have are missing
+ * too, in the edition the build makes for the App Store.
+ */
 function likeSafari() {
   const copy = mkdtempSync(join(tmpdir(), 'forward-tree-like-safari-'));
   cpSync(SOURCE, copy, { recursive: true });
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  execFileSync(process.execPath, ['scripts/build.mjs', 'safari', '--store'], { cwd: root, stdio: 'ignore' });
+  cpSync(join(root, 'dist/safari-store/edition.js'), join(copy, 'edition.js'));
   const file = join(copy, 'background.js');
   const code = readFileSync(file, 'utf8');
   const missing = ['webNavigation.onHistoryStateUpdated', 'webNavigation.onReferenceFragmentUpdated', 'action.setBadgeTextColor'];
@@ -30,7 +39,7 @@ function likeSafari() {
 }
 
 const EXTENSION = process.env.LIKE_SAFARI ? likeSafari() : SOURCE;
-if (process.env.LIKE_SAFARI) console.log('  without the APIs Safari lacks');
+if (process.env.LIKE_SAFARI) console.log('  without the APIs Safari lacks, in the App Store edition');
 
 const { site, far, close: closeSite } = await startSite();
 
@@ -266,7 +275,15 @@ await check('the settings change what the popup shows', async () => {
 
   let popup = await openPopup(tabId);
   assert.deepEqual(await titles(popup, '.row'), ['Result two', 'Result one', 'Result one, deeper'], 'the default: a tree, oldest visit first');
-  assert.match(await popup.$eval('#sponsor', (a) => a.href), /github\.com\/sponsors\/1vcian$/);
+  if (process.env.LIKE_SAFARI) {
+    assert.equal(await popup.$('[data-support]'), null, 'the App Store edition has no support links in the popup');
+    assert.equal(await options.$('[data-support]'), null, 'nor on the settings page');
+    assert.ok(await popup.$('#settings'), 'the settings button is still there');
+  } else {
+    assert.match(await popup.$eval('#sponsor', (a) => a.href), /github\.com\/sponsors\/1vcian$/);
+    assert.match(await popup.$eval('#coffee', (a) => a.href), /buymeacoffee\.com\/1vcian$/);
+    assert.equal(await options.$$eval('[data-support]', (nodes) => nodes.length), 3);
+  }
   assert.match(await popup.$eval('.row time', (t) => t.textContent), /\d{1,2}:\d\d:\d\d/, 'the visit time, to the second');
   await popup.close();
 
@@ -502,6 +519,63 @@ await check('history older than the extension is picked up as you move through i
   assert.deepEqual(s.list, ['/search', '/one', '/one/deeper']);
   assert.equal(s.pages, 3);
   await old.close();
+});
+
+await check("the Safari app's window: how to turn it on, and the tree to try", async () => {
+  const window = await browser.newPage();
+  const errors = [];
+  window.on('pageerror', (error) => errors.push(String(error)));
+  const file = new URL('../safari/Resources/Base.lproj/Main.html', import.meta.url);
+  const show = (query) => window.goto(`${file}?lang=en&${query}`);
+  const textOf = (selector) => window.$eval(selector, (node) => node.textContent);
+  const rows = () => window.$$eval('#demo-popup button.row .name', (names) => names.map((name) => name.textContent));
+
+  await show('platform=iphone&enabled=true');
+  assert.equal(await textOf('#setup-title'), 'Forward Tree is on');
+  assert.match(await textOf('#steps'), /Settings.*Apps.*Safari.*Extensions/);
+  assert.equal(await window.$eval('#keyboard', (node) => getComputedStyle(node).display), 'none', 'no shortcuts on a phone');
+
+  await show('platform=mac&version=1.2.3');
+  assert.equal(await window.$eval('#state', (node) => node.hidden), true, 'no state while Safari has not answered');
+  await show('platform=mac&enabled=false&version=1.2.3');
+  assert.equal(await textOf('#state'), 'Off in Safari');
+  assert.equal(await window.$$eval('#steps li', (items) => items.length), 3);
+  assert.equal(await textOf('#version'), 'Version 1.2.3');
+  await window.click('#open-settings'); // there is no app to open them here
+  assert.equal(await window.$eval('#settings-failed', (node) => node.hidden), false);
+
+  // The model: two results opened from the search are two ways forward.
+  assert.equal(await window.$eval('#demo-back', (button) => button.disabled), true);
+  await window.click('[data-page="loop"]');
+  assert.equal(await textOf('#demo-address'), 'Tre Cime loop: route and timing');
+  await window.click('[data-page="map"]');
+  await window.click('#demo-back');
+  await window.click('#demo-back');
+  assert.equal(await window.$eval('#demo-badge', (badge) => badge.hidden), true, 'one way forward: no number');
+  await window.click('#demo-forward');
+  assert.equal(await textOf('#demo-address'), 'Tre Cime loop: route and timing', 'one way forward: a plain Forward');
+  await window.click('#demo-back');
+  await window.click('[data-page="ten"]');
+  await window.click('#demo-back');
+  assert.equal(await textOf('#demo-badge'), '2');
+  await window.click('#demo-forward');
+  assert.deepEqual(await rows(), ['Tre Cime loop: route and timing', 'Tre Cime loop: map and GPX', 'Ten day hikes for every level']);
+  await window.click('#demo-popup li li button'); // the page two steps ahead
+  assert.equal(await textOf('#demo-address'), 'Tre Cime loop: map and GPX');
+  assert.match(await textOf('#demo-hint'), /That is all it does/);
+  await window.click('#demo-back');
+  await window.click('#demo-back');
+  await window.click('#demo-forward');
+  assert.deepEqual(await rows(), ['Tre Cime loop: route and timing', 'Tre Cime loop: map and GPX', 'Ten day hikes for every level'], 'picking a deeper page does not reorder the branches');
+  await window.keyboard.press('Escape');
+  assert.equal(await window.$eval('#demo-popup', (popup) => popup.hidden), true);
+  await window.click('#demo-restart');
+  assert.equal(await textOf('#demo-hint'), 'Open one of the results.');
+
+  await window.goto(`${file}?lang=it&platform=ipad&enabled=false`);
+  assert.equal(await textOf('#setup-title'), 'Attivala in Safari');
+  assert.deepEqual(errors, []);
+  await window.close();
 });
 
 await check('the keyboard shortcut is registered', async () => {

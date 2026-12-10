@@ -3,7 +3,7 @@
 
 import { keyName, load } from './settings.js';
 import { touch } from './gesture.js';
-import { COFFEE_URL, SPONSOR_URL, applyLook, localize, text } from './ui.js';
+import { applyLook, localize, support, text } from './ui.js';
 
 const MAX_INDENT = 7;
 
@@ -20,8 +20,7 @@ document.documentElement.toggleAttribute('data-address', settings.address);
 document.documentElement.toggleAttribute('data-no-icons', !settings.icons);
 localize();
 
-document.getElementById('sponsor').href = SPONSOR_URL;
-document.getElementById('coffee').href = COFFEE_URL;
+support();
 document.getElementById('settings').addEventListener('click', () => chrome.runtime.openOptionsPage());
 
 const view = await chrome.runtime.sendMessage({ type: 'tree', tab: tabId });

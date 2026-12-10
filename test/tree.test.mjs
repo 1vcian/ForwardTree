@@ -15,6 +15,8 @@ function tab() {
     open: (url, key, more) => tree.apply(st, event(url, { key, type: key ? 'push' : null, ...more })),
     back: (url, key, more) => tree.apply(st, event(url, { key, back: true, type: key ? 'traverse' : null, ...more })),
     push: (url, key) => tree.apply(st, event(url, { key, sameDoc: true })),
+    // A move inside a page that the page itself reported, with the kind of move (Safari).
+    moved: (url, how, key) => tree.apply(st, event(url, { key, sameDoc: true, type: how, back: how === 'traverse' })),
   };
 }
 
@@ -278,4 +280,50 @@ test('a tab that never stops browsing stays bounded', () => {
   assert.ok(count(line.st) <= 300);
   assert.equal(here(line.st), '/page/499');
   assert.equal(line.st.hist.length, 100);
+});
+
+test('Safari: a page reports its moves, and its keys follow them', () => {
+  const { st, open, moved } = tab();
+  open('/search', 'k1');
+  open('/app', 'k2');
+  moved('/app/a', 'push', 'k3');
+  moved('/app/a2', 'replace', 'k3');
+  moved('/app', 'traverse', 'k2');
+  moved('/app/b', 'push', 'k4');
+  moved('/app', 'traverse', 'k2');
+  assert.deepEqual(ahead(st), ['/app/a2', '/app/b']);
+  assert.equal(count(st), 4);
+});
+
+test('Safari: history.pushState leaves the page naming a stale entry, and the kind of move decides', () => {
+  const { st, open, back, moved } = tab();
+  open('/search', 'k1');
+  open('/app', 'k2');
+  // pushState and replaceState: the page still names the entry it began in.
+  moved('/app/a', 'push', 'k2');
+  assert.deepEqual(list(st), ['/search', '/app', '/app/a']);
+  moved('/app/a2', 'replace', 'k2');
+  assert.deepEqual(list(st), ['/search', '/app', '/app/a2'], 'a replace, not a return to /app');
+  assert.equal(count(st), 3);
+  // Back to the entry the list does know, and another push from there.
+  moved('/app', 'traverse', 'k2');
+  assert.equal(here(st), '/app');
+  moved('/app/b', 'push', 'k2');
+  assert.deepEqual(list(st), ['/search', '/app', '/app/b']);
+  moved('/app', 'traverse', 'k2');
+  assert.deepEqual(ahead(st), ['/app/a2', '/app/b']);
+  // Forward to an entry the list never had: the page names none at all.
+  moved('/app/b', 'traverse', null);
+  assert.equal(here(st), '/app/b');
+  assert.equal(st.pos, 2);
+  // Back to another document's page, then forward to the pushed entry: a new
+  // document commit there has no key either, only its address.
+  back('/app', 'k2');
+  back('/search', 'k1');
+  assert.equal(here(st), '/search');
+  // A page brought back from the cache also reports the move itself, after the browser did.
+  moved('/search', 'traverse', 'k1');
+  assert.equal(here(st), '/search');
+  assert.deepEqual(list(st), ['/search', '/app', '/app/b']);
+  assert.equal(count(st), 4);
 });

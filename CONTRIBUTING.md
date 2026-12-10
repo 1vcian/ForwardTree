@@ -34,6 +34,7 @@ npm test               # the tree and the settings
 npm run test:e2e       # the extension in a real Chrome
 npm run test:e2e:like-safari   # the same, without the browser APIs Safari lacks
 npm run test:firefox   # and in Firefox (once: npx puppeteer browsers install firefox)
+npm run test:webkit    # and in WebKit's extension engine, for Safari (macOS with Xcode)
 npm run build          # dist/ for Chrome, Firefox and Safari
 ```
 

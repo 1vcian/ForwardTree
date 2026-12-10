@@ -33,7 +33,8 @@ jobs:
       # https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md
       - run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
       - run: npm run test:e2e
-      # Safari cannot be driven here: at least run the code written for it.
+      # The code written for Safari, in Chrome: the same suite without the
+      # browser APIs Safari lacks. (WebKit's own engine is in the safari job.)
       - run: npm run test:e2e:like-safari
       - uses: actions/upload-artifact@v6
         with:
@@ -55,8 +56,10 @@ jobs:
       - run: npx puppeteer browsers install firefox
       - run: npm run test:firefox
 
-  # Apple's converter accepts the Safari build and the macOS app compiles.
-  # Nothing is signed and nothing is run: Safari cannot be driven from here.
+  # Apple's converter accepts the Safari build, the macOS and iOS apps compile,
+  # and the extension goes through its scenarios in WebKit's web-extension
+  # engine, the one Safari is built on. Nothing is signed, and Safari itself
+  # is not driven from here.
   safari:
     runs-on: macos-latest
     timeout-minutes: 30
@@ -66,6 +69,7 @@ jobs:
         with:
           node-version: 22
       - run: sh scripts/safari.sh --build
+      - run: npm run test:webkit
 
   # The site (site/) is static: it is published as it is.
   pages:

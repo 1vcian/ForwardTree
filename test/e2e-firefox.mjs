@@ -180,7 +180,8 @@ await check('Firefox: the options page can change both shortcuts', async () => {
   await control.keyboard.up('Shift');
   await control.keyboard.up('Alt');
   await control.waitForFunction(async () => (await chrome.commands.getAll()).find((c) => c.name === 'back').shortcut === 'Alt+Shift+Y');
-  assert.equal(await control.$eval(`${row} kbd`, (kbd) => kbd.textContent), 'Alt+Shift+Y');
+  // Shown as people read it: with the Mac's symbols on a Mac.
+  assert.equal(await control.$eval(`${row} kbd`, (kbd) => kbd.textContent), process.platform === 'darwin' ? '⌥⇧Y' : 'Alt+Shift+Y');
 
   await control.click(`${row} .reset`);
   await control.waitForFunction(async (was) => (await chrome.commands.getAll()).find((c) => c.name === 'back').shortcut === was, {}, before);

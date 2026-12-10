@@ -1,8 +1,17 @@
 // Small things the popup and the options page both need.
 
+import { ASKS_FOR_SUPPORT } from './edition.js';
+
 export const SPONSOR_URL = 'https://github.com/sponsors/1vcian';
 export const COFFEE_URL = 'https://buymeacoffee.com/1vcian';
 export const SOURCE_URL = 'https://github.com/1vcian/ForwardTree';
+
+/** Point the support links at their pages. An edition that does not ask for support has none: see edition.js. */
+export function support() {
+  if (!ASKS_FOR_SUPPORT) return document.querySelectorAll('[data-support]').forEach((node) => node.remove());
+  document.getElementById('sponsor').href = SPONSOR_URL;
+  document.getElementById('coffee').href = COFFEE_URL;
+}
 
 export const text = (name, ...values) => chrome.i18n.getMessage(name, values.map(String)) || name;
 

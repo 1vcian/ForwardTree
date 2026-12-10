@@ -83,20 +83,43 @@ certainty about `pushState` against `replaceState`.
 Safari has `onCommitted` but neither `onHistoryStateUpdated` nor
 `onReferenceFragmentUpdated`: an extension is not told about `pushState`,
 `replaceState` and `#fragment` moves. There the page reports them itself. The
-function that reads the entry key also leaves, once per document, a listener
-for the Navigation API's `currententrychange` event, which sends the new
-entry's key and address to the background script. The message is accepted only
-from the top frame of a tab, and only in a browser that lacks the events.
+function that reads the entry key also leaves, once per document, listeners
+on the Navigation API, which send the kind of move (a push, a replace, a
+traverse), the address and the entry's key to the background script. The
+message is accepted only from the top frame of a tab, and only in a browser
+that lacks the events.
 
-One move can still happen before that listener exists: a page that tidies its
+One move can still happen before those listeners exist: a page that tidies its
 own address while it loads. So the function also returns the entry the
 document started in (`navigation.activation.entry`) and the address at the
 time of asking; if they differ from what the browser reported, the tree
 records the first entry and then the move.
 
-Safari cannot be driven by the tests, so this path is exercised in Chrome:
-`npm run test:e2e:like-safari` runs the whole browser suite on a copy of the
-extension from which those APIs have been removed.
+### What Safari's engine gets wrong
+
+Two things were found by running the Safari build in WebKit (Safari 26.5's),
+and the code allows for both:
+
+- **Back and Forward to a page kept in the browser's cache** are reported
+  with the id of the document being left, not of the one shown. Asking that
+  document for its entry gets no answer at all. The extension then asks the
+  tab's top frame, and believes the answer only if that document began at the
+  address the browser reported.
+- **`history.pushState()` and `replaceState()` do not reach the Navigation
+  API's list.** The `navigate` event fires, with the right kind of move, but
+  `currententrychange` does not, and `navigation.currentEntry` goes on naming
+  the entry the page was on, or nothing at all after Back or Forward onto an
+  entry made this way. (`navigation.navigate()` and `#fragment` links are
+  listed as they should be.) So the page reports a move when
+  `currententrychange` says so, or else when a navigation that stayed in the
+  document ends; and the tree trusts the kind of move over the key. A push
+  with a key it already knows, a replace with the key of another entry, a
+  traverse with no key: in each the key is put aside, and the tree goes by
+  kind and address, as it does for pages that give no key.
+
+`npm run test:webkit` runs these paths in WebKit itself (see [Tests](#tests)),
+and `npm run test:e2e:like-safari` runs the whole Chrome suite on a copy of the
+extension from which the missing APIs have been removed.
 
 ## The button
 
@@ -160,18 +183,26 @@ One source, three manifests. [`scripts/build.mjs`](../scripts/build.mjs) copies
 |---|---|---|---|
 | Background | service worker, ES module | event page (`background.scripts`), ES module | background page that loads the module |
 | Minimum version | 123 (`light-dark()` in CSS) | 147 (Navigation API) | 26.2 (Navigation API) |
-| Naming the page to read | by document id | by frame | by frame |
+| Naming the page to read | by document id | by frame | by document id, or by frame when that gets no answer |
 | Moves inside a page | reported by the browser | reported by the browser | reported by the page |
 | Changing the shortcuts | on the browser's own page | from the settings page (`commands.update`) | not possible |
 | Badge text colour | set | set | not available |
 | Extra manifest keys | | add-on id, no data collection | |
-| Tested | in the browser | in the browser | converted and compiled only |
+| Tested | in the browser | in the browser | in WebKit's extension engine, not in Safari itself |
 
 For Safari, [`scripts/safari.sh`](../scripts/safari.sh) passes the build to
 Apple's `safari-web-extension-converter`, which wraps it in an Xcode project
-with a macOS app and an iOS app. What Safari offers was read from
-[WebKit's interface definitions](https://github.com/WebKit/WebKit/tree/main/Source/WebKit/WebProcess/Extensions/Interfaces),
-not observed in Safari: the extension has not been run there yet.
+with a macOS app and an iOS app. The app's window is ours
+([`safari/`](../safari)): it says whether the extension is on, how to turn it
+on, and has a small tree to try. What Safari offers was read from
+[WebKit's interface definitions](https://github.com/WebKit/WebKit/tree/main/Source/WebKit/WebProcess/Extensions/Interfaces)
+and then checked in WebKit's extension engine; the extension has not been run
+in Safari itself yet.
+
+[`src/edition.js`](../src/edition.js) says whether a build asks for support.
+`scripts/build.mjs safari --store` writes the edition for the App Store, where
+the app is sold: the same code with that switch off, which takes the sponsor
+and coffee links out of the popup and the settings.
 
 ## Tests
 
@@ -188,7 +219,16 @@ not observed in Safari: the extension has not been run there yet.
   from the settings page.
 
 - `LIKE_SAFARI=1` (`npm run test:e2e:like-safari`): the Chrome suite again, on
-  a copy of the extension without the APIs Safari lacks.
+  a copy of the extension without the APIs Safari lacks, and in the App Store
+  edition.
+- `test/e2e-webkit.mjs` (`npm run test:webkit`, macOS 15.4 or later): the
+  Safari build, unchanged, loaded into WebKit's web-extension engine by a
+  small program that plays the browser
+  ([`test/webkit-host.swift`](../test/webkit-host.swift): one window, one tab,
+  `WKWebExtensionController`). It browses the same local site and looks at
+  what Safari would show: the button's badge and label, the popup, the
+  shortcuts, the settings page.
 
-Safari itself has no automated test: its extensions cannot be loaded without
-the signed app or a manual switch in Safari's settings.
+That is Safari's engine without Safari around it. Safari itself has no
+automated test here: its extensions cannot be loaded without the signed app or
+a manual switch in Safari's settings.

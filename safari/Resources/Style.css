@@ -1,0 +1,686 @@
+/* The window of the Safari app. Colours and shapes are the extension's own
+   (src/ui.css, src/popup.css), written without light-dark() because the app
+   also opens on systems whose WebKit is older than the extension needs. */
+
+:root {
+    color-scheme: light dark;
+    --accent: #1a9c5b;
+    --on-accent: #ffffff;
+    --bg: #ffffff;
+    --surface: #f5f6f8;
+    --text: #1f1f1f;
+    --muted: #6b6f76;
+    --line: #d5d8dd;
+    --hover: #eef0f3;
+    --link: #1558d6;
+    --seen: #6b3fa0;
+    --off: #b45309;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #1f2023;
+        --surface: #292b2f;
+        --text: #e3e3e3;
+        --muted: #9aa0a6;
+        --line: #4a4d52;
+        --hover: #34363a;
+        --link: #8ab4f8;
+        --seen: #c58af9;
+        --off: #f59e0b;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.45 -apple-system, system-ui, sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+dl,
+dd {
+    margin: 0;
+}
+
+.frame {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: 'head head' 'setup demo' 'foot foot';
+    gap: 24px 36px;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px 32px 22px;
+}
+
+/* --- header -------------------------------------------------------------------- */
+
+header {
+    grid-area: head;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+header img {
+    flex: none;
+    border-radius: 13px;
+}
+
+h1 {
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+header p {
+    color: var(--muted);
+}
+
+h2 {
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.25;
+}
+
+h3 {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* --- turning it on -------------------------------------------------------------- */
+
+#setup {
+    grid-area: setup;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+#state {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 3px 10px 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--off);
+    font-size: 12.5px;
+    font-weight: 550;
+}
+
+#state::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+#state.on {
+    color: var(--accent);
+}
+
+#state.on::before {
+    background: currentColor;
+}
+
+#steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+#steps li {
+    position: relative;
+    padding-left: 32px;
+    counter-increment: step;
+}
+
+#steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 19px;
+    text-align: center;
+}
+
+strong {
+    font-weight: 650;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+#open-settings {
+    margin-left: 32px;
+    padding: 6px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+}
+
+#open-settings:active {
+    filter: brightness(0.92);
+}
+
+button.quiet,
+#open-settings.quiet {
+    border: 1px solid var(--line);
+    background: none;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+#keyboard {
+    width: 100%;
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+body[data-platform='iphone'] #keyboard {
+    display: none;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 7px 12px;
+    align-items: baseline;
+    margin-top: 8px;
+    font-size: 12.5px;
+}
+
+dt {
+    display: flex;
+    gap: 3px;
+}
+
+dd {
+    color: var(--muted);
+}
+
+kbd {
+    min-width: 20px;
+    padding: 1px 5px;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: var(--surface);
+    font: inherit;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* --- the model to try ----------------------------------------------------------- */
+
+#demo {
+    grid-area: demo;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+#demo > p {
+    color: var(--muted);
+}
+
+.browser {
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--bg);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.1);
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 10px 10px 0 0;
+    background: var(--surface);
+}
+
+.tool {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 30px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--text);
+}
+
+.tool:hover:not(:disabled) {
+    background: var(--hover);
+}
+
+.tool:disabled {
+    color: var(--line);
+    cursor: default;
+}
+
+.tool svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tool.dim svg {
+    stroke: var(--line);
+}
+
+#demo-forward[aria-expanded='true'] {
+    background: var(--hover);
+}
+
+.badge {
+    position: absolute;
+    right: -1px;
+    bottom: 0;
+    min-width: 15px;
+    padding: 0 3px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 15px;
+    text-align: center;
+}
+
+.address {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 30px;
+    margin-left: 4px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+}
+
+.address span:last-child,
+.name,
+.link .title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.favicon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--line);
+}
+
+.site-search {
+    background: #3b82f6;
+    border-radius: 50%;
+}
+
+.site-trails {
+    background: #1a9c5b;
+}
+
+.site-journal {
+    background: #f97316;
+}
+
+.site-rail {
+    background: #8b5cf6;
+}
+
+.view {
+    position: relative;
+    height: 268px;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    padding: 14px 16px;
+    overflow: hidden;
+}
+
+.query {
+    align-self: flex-start;
+    max-width: 100%;
+    margin-bottom: 6px;
+    padding: 5px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+.page > .site {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.page h3 {
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+/* Lines of text that are not there. */
+.lines {
+    height: 52px;
+    margin: 6px 0 8px;
+    background: repeating-linear-gradient(var(--hover) 0 8px, transparent 8px 18px);
+    border-radius: 4px;
+    width: 86%;
+}
+
+.link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1px 8px;
+    align-items: center;
+    padding: 7px 8px;
+    margin: 0 -8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    text-align: left;
+}
+
+.link:hover {
+    background: var(--hover);
+}
+
+.link .favicon {
+    grid-row: span 2;
+}
+
+.link .site {
+    color: var(--muted);
+    font-size: 11.5px;
+}
+
+.link .title {
+    color: var(--link);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.link.seen .title {
+    color: var(--seen);
+}
+
+/* The tree, as the extension's popup draws it. */
+.popup {
+    position: absolute;
+    top: 5px;
+    left: 8px;
+    width: min(330px, calc(100% - 16px));
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.22);
+    font-size: 13px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 30px;
+    padding: 0 8px 0 6px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    text-align: left;
+}
+
+.row.here {
+    color: var(--muted);
+}
+
+button.row:hover,
+button.row:focus {
+    background: var(--hover);
+}
+
+.name {
+    flex: 1;
+    min-width: 0;
+}
+
+time {
+    flex: none;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.popup ul {
+    margin: 0 0 0 13.5px;
+    padding: 0;
+    list-style: none;
+}
+
+.popup li {
+    position: relative;
+    padding-left: 10px;
+}
+
+.popup li::before,
+.popup li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    border: 0 solid var(--line);
+}
+
+.popup li::before {
+    bottom: 0;
+    border-left-width: 1px;
+}
+
+.popup li:last-child::before {
+    bottom: auto;
+    height: 15px;
+}
+
+.popup li::after {
+    width: 8px;
+    height: 15px;
+    border-bottom-width: 1px;
+}
+
+.coach {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    color: var(--text) !important;
+    font-weight: 550;
+}
+
+.coach span {
+    flex: 1;
+}
+
+.coach button {
+    flex: none;
+    padding: 4px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+}
+
+/* --- footer -------------------------------------------------------------------- */
+
+footer {
+    grid-area: foot;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+footer p:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* --- a phone, or a narrow window ------------------------------------------------- */
+
+@media (max-width: 680px) {
+    .frame {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'head' 'setup' 'demo' 'foot';
+        gap: 26px;
+        padding: 22px 18px;
+    }
+}
+
+@media (pointer: coarse) {
+    body {
+        font-size: 16px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .note,
+    dl,
+    footer,
+    #state {
+        font-size: 14px;
+    }
+
+    #open-settings {
+        padding: 10px 18px;
+        border-radius: 10px;
+    }
+
+    .tool {
+        width: 40px;
+        height: 38px;
+    }
+
+    .address {
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .view {
+        height: 300px;
+    }
+
+    .row {
+        height: 40px;
+    }
+
+    .popup li:last-child::before,
+    .popup li::after {
+        height: 20px;
+    }
+
+    .popup {
+        font-size: 15px;
+    }
+
+    .link .title {
+        font-size: 16px;
+    }
+
+    .coach button {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+}

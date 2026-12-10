@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Forward Tree</title>
+    <link rel="stylesheet" href="../Style.css">
+    <script src="../Script.js" defer></script>
+</head>
+<body>
+    <!-- The arrow of the toolbar button, drawn as in scripts/make-icons.mjs. -->
+    <svg class="defs" aria-hidden="true">
+        <defs>
+            <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#16a34a" />
+                <stop offset="1" stop-color="#0891b2" />
+            </linearGradient>
+            <symbol id="arrow" viewBox="0 0 16 16">
+                <path opacity="0.45" d="M3.6 3.6 8 8l-4.4 4.4" />
+                <path d="M2.6 8h10.6M8.1 2.9 13.2 8l-5.1 5.1" />
+            </symbol>
+            <symbol id="chevron" viewBox="0 0 16 16">
+                <path d="M9.8 3.2 5 8l4.8 4.8" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <div class="frame">
+        <header>
+            <img src="../Icon.png" width="56" height="56" alt="">
+            <div>
+                <h1>Forward Tree</h1>
+                <p data-text="tagline"></p>
+            </div>
+        </header>
+
+        <section id="setup" aria-labelledby="setup-title">
+            <h2 id="setup-title"></h2>
+            <p id="state" hidden></p>
+            <ol id="steps"></ol>
+            <button id="open-settings" type="button"></button>
+            <p id="settings-failed" class="note" hidden data-text="settingsFailed"></p>
+            <p id="where" class="note"></p>
+
+            <div id="keyboard">
+                <h3 data-text="keyboard"></h3>
+                <dl>
+                    <dt><kbd>⌃</kbd><kbd>⇧</kbd><kbd>→</kbd></dt>
+                    <dd data-text="keyForward"></dd>
+                    <dt><kbd>⌃</kbd><kbd>⇧</kbd><kbd>←</kbd></dt>
+                    <dd data-text="keyBack"></dd>
+                </dl>
+            </div>
+        </section>
+
+        <section id="demo" aria-labelledby="demo-title">
+            <h2 id="demo-title" data-text="demoTitle"></h2>
+            <p data-text="demoIntro"></p>
+
+            <div class="browser">
+                <div class="bar">
+                    <button id="demo-back" class="tool" type="button">
+                        <svg aria-hidden="true" stroke="currentColor"><use href="#chevron" /></svg>
+                    </button>
+                    <button id="demo-forward" class="tool" type="button" aria-haspopup="true" aria-expanded="false">
+                        <svg aria-hidden="true" stroke="url(#brand)"><use href="#arrow" /></svg>
+                        <span id="demo-badge" class="badge" hidden></span>
+                    </button>
+                    <div class="address">
+                        <span id="demo-favicon" class="favicon"></span>
+                        <span id="demo-address"></span>
+                    </div>
+                </div>
+                <div class="view">
+                    <div id="demo-page" class="page"></div>
+                    <div id="demo-popup" class="popup" hidden></div>
+                </div>
+            </div>
+
+            <p class="coach">
+                <span id="demo-hint" aria-live="polite"></span>
+                <button id="demo-restart" type="button" class="quiet" data-text="restart" hidden></button>
+            </p>
+        </section>
+
+        <footer>
+            <p data-text="privacy"></p>
+            <p>
+                <a href="https://1vcian.me/ForwardTree/privacy.html" data-text="privacyLink"></a>
+                <a href="https://github.com/1vcian/ForwardTree" data-text="source"></a>
+                <span id="version"></span>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

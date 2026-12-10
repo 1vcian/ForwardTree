@@ -1,7 +1,7 @@
 // The options page. Every control saves as soon as it changes.
 
 import { CHOICES, DEFAULTS, RESERVED_KEYS, keyName, load, save, watch } from './settings.js';
-import { COFFEE_URL, SOURCE_URL, SPONSOR_URL, applyLook, keyLabel, localize, text } from './ui.js';
+import { SOURCE_URL, applyLook, keyLabel, localize, support, text } from './ui.js';
 
 const ACCENTS = ['#1a9c5b', '#3b82f6', '#8b5cf6', '#ec4899', '#f97316', '#6b7280'];
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
@@ -35,8 +35,7 @@ for (const color of ACCENTS) {
 }
 
 localize();
-$('sponsor').href = SPONSOR_URL;
-$('coffee').href = COFFEE_URL;
+support();
 $('source').href = SOURCE_URL;
 $('version').textContent = text('optVersion', chrome.runtime.getManifest().version);
 
@@ -125,11 +124,24 @@ async function showCommands() {
   const commands = (await chrome.commands?.getAll?.().catch(() => [])) ?? [];
   for (const row of commandRows) {
     const shortcut = commands.find((c) => c.name === row.dataset.command)?.shortcut;
-    row.querySelector('kbd').textContent = shortcut || text('optCommandUnset');
+    row.querySelector('kbd').textContent = shortcut ? readable(shortcut) : text('optCommandUnset');
   }
 }
 
 /** The pressed combination in the format of the commands API, '' if it lacks a modifier, null if the key cannot be used. */
+const MAC_KEYS = { MacCtrl: '⌃', Ctrl: '⌘', Command: '⌘', Alt: '⌥', Option: '⌥', Shift: '⇧' };
+const ARROWS = { Right: '→', Left: '←', Up: '↑', Down: '↓' };
+
+/**
+ * A shortcut as people read it. Chrome already gives the Mac's symbols; Safari
+ * and Firefox give the words of the manifest, such as "MacCtrl+Shift+Right".
+ */
+function readable(shortcut) {
+  if (!shortcut.includes('+')) return shortcut;
+  const keys = shortcut.split('+').map((key) => ARROWS[key] ?? ((MAC && MAC_KEYS[key]) || key));
+  return keys.join(MAC ? '' : '+');
+}
+
 function shortcutOf(e) {
   const named = { ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left', ArrowRight: 'Right' };
   const plain = ['Comma', 'Period', 'Space', 'Home', 'End', 'PageUp', 'PageDown', 'Insert', 'Delete'];

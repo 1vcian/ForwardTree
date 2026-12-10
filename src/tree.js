@@ -102,6 +102,11 @@ export function apply(st, ev) {
     return;
   }
 
+  // A page that reports its own move says what kind of move it was. If the
+  // entry it names does not fit that, its list did not follow the move (Safari,
+  // after history.pushState): the key is of another entry, and is left out.
+  if (ev.sameDoc && ev.type && !fits(st, ev)) ev = { ...ev, key: null, keys: null, index: -1 };
+
   const traverse = ev.back || ev.type === 'traverse';
   const fresh = (t) => t > 0 && ev.time - t < PENDING_MS;
 
@@ -134,6 +139,19 @@ export function apply(st, ev) {
   // A new entry. Opening the same link twice is still one branch, not two.
   const again = cur.c.map((id) => st.n[id]).find((node) => node.url === ev.url);
   enter(st, jump ?? again ?? add(st, cur.id, ev), ev);
+}
+
+/**
+ * Does the entry a page names fit the kind of move it reports? A push makes a
+ * new one, a replace keeps the current one, a traverse lands on one we know
+ * (the current one too: a page brought back from the browser's cache reports a
+ * move that the browser has already told us about).
+ */
+function fits(st, ev) {
+  const at = ev.key ? st.keys.indexOf(ev.key) : -1;
+  if (ev.type === 'push') return Boolean(ev.key) && at < 0;
+  if (ev.type === 'replace') return at === st.pos;
+  return at >= 0;
 }
 
 // --- moves -----------------------------------------------------------------

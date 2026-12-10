@@ -1,15 +1,15 @@
 // Draws the extension icons into src/icons/. No dependencies:
 //   node scripts/make-icons.mjs
 //
-// And the icons of the Safari app, into the Xcode project's icon set:
-//   node scripts/make-icons.mjs --app-icons <folder>.appiconset
+// And the icons of the Safari app, into the assets of the Xcode project:
+//   node scripts/make-icons.mjs --app-icons "<project>/Shared (App)/Assets.xcassets"
 //
 // The mark is the browser's own Forward arrow with an echo of its head behind
 // it: the same button, with more than one way forward. Shapes are described as
 // distances from a point, which gives clean edges at 16 px.
 
 import { deflateSync } from 'node:zlib';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // Colours run from left to right across the icon.
@@ -138,12 +138,16 @@ export const ICONS = {
   'icon-128.png': [128, { colors: BRAND, badge: true, inset: 16 }],
 };
 
+// The icon in the window of the Safari app (safari/Resources/Icon.png).
+const WINDOW_ICON = [256, { colors: BRAND, badge: true }];
+
 /**
  * The icons of the Safari app, under the names Apple's converter gives them.
  * A Mac icon is a rounded square with room around it; an iOS icon fills its
  * square, which the system then rounds, and must have no transparency.
  */
-function writeAppIcons(dir) {
+function writeAppIcons(assets) {
+  const dir = `${assets}/AppIcon.appiconset`;
   for (const points of [16, 32, 128, 256, 512]) {
     for (const scale of [1, 2]) {
       const size = points * scale;
@@ -153,7 +157,17 @@ function writeAppIcons(dir) {
   }
   const ios = render(1024, { colors: BRAND, badge: true, round: 0, fill: 0.6 });
   writeFileSync(`${dir}/universal-icon-1024@1x.png`, png(1024, 1024, ios, { opaque: true }));
-  console.log(`app icons: ${dir}`);
+
+  // The picture on the iOS launch screen: the converter gives it one small size.
+  const large = `${assets}/LargeIcon.imageset`;
+  rmSync(`${large}/icon-128.png`, { force: true });
+  const images = [1, 2, 3].map((scale) => {
+    const filename = `icon-128@${scale}x.png`;
+    writeFileSync(`${large}/${filename}`, png(128 * scale, 128 * scale, render(128 * scale, WINDOW_ICON[1])));
+    return { idiom: 'universal', scale: `${scale}x`, filename };
+  });
+  writeFileSync(`${large}/Contents.json`, JSON.stringify({ images, info: { version: 1, author: 'xcode' } }, null, 2) + '\n');
+  console.log(`app icons: ${assets}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--app-icons') {
@@ -165,4 +179,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
     writeFileSync(new URL(name, dir), png(size, size, render(size, look)));
     console.log(`src/icons/${name}`);
   }
+  const [size, look] = WINDOW_ICON;
+  writeFileSync(new URL('../safari/Resources/Icon.png', import.meta.url), png(size, size, render(size, look)));
+  console.log('safari/Resources/Icon.png');
 }

@@ -7,7 +7,8 @@ How a new version goes out: to GitHub, to the site, and to each store.
 1. Set the new version in [`src/manifest.json`](../src/manifest.json) and in
    `package.json`. The stores refuse a version they have already seen.
 2. Run the checks: `npm test`, `npm run test:e2e`,
-   `npm run test:e2e:like-safari`, `npm run test:firefox`.
+   `npm run test:e2e:like-safari`, `npm run test:firefox` and, on a Mac,
+   `npm run test:webkit`.
 3. If the interface changed, retake the pictures: `npm run assets`.
 4. Commit, then tag and push:
 
@@ -78,9 +79,14 @@ and an Apple Developer Program membership.
 
 `npm run build:safari` ([`scripts/safari.sh`](../scripts/safari.sh)) passes the
 Safari build to Apple's converter, which writes an Xcode project with a macOS
-app and an iOS app to `build/safari/`. The script then replaces three things
-the converter gets wrong for a store submission:
+app and an iOS app to `build/safari/`. The script then replaces what the
+converter gets wrong for a store submission:
 
+- the app's window, which the converter fills with one line of text: ours
+  ([`safari/`](../safari)) says whether the extension is on, gives the steps
+  to turn it on with a button that opens Safari's settings, and has a small
+  tree to try. An app that only says "enable me" risks a refusal for minimum
+  functionality (App Review guideline 4.2);
 - the app's icons, which the converter enlarges from the extension's 128-pixel
   icon: they are drawn again at every size, the iOS one without transparency;
 - the version, set to the manifest's;
@@ -90,6 +96,12 @@ the converter gets wrong for a store submission:
 The project is generated from `src/` every time and is not kept in git: the
 signing team has to be chosen again in Xcode after each generation.
 
+**The edition for the App Store** is made by `npm run build:safari:store`, in
+`build/safari-store/`. There the app is sold, so this edition does not ask for
+support: the sponsor and coffee links are left out of the popup and the
+settings (see [`src/edition.js`](../src/edition.js)). Archive that project for
+the stores; `build/safari/` is the edition anyone can build for themselves.
+
 The converter prints two warnings, both expected. `open_in_tab` is a key Safari
 does not know: it opens the settings page its own way. *Persistent background
 pages are not supported on iOS* is about the background page the Safari build
@@ -97,7 +109,11 @@ uses: in a Manifest V3 extension it is non-persistent unless the manifest says
 otherwise, and saying `"persistent": false` only trades this warning for
 another one about that key.
 
-**The extension has not been run in Safari yet.** Before a first submission,
+**The extension has not been run in Safari itself yet.** It passes its
+scenarios in WebKit's web-extension engine (`npm run test:webkit`), and the
+iOS app has been opened in the simulator; Safari's own toolbar, popup and
+settings around that engine have not been seen. Before a first submission,
 run the macOS scheme, enable the extension in Safari's settings, go through
-the scenario in the README with the extension's background console open, and
-do the same on an iPhone.
+the scenario in the README with the extension's background console open, press
+the two shortcuts, check that the app's window says *On in Safari*, and do the
+same on an iPhone.

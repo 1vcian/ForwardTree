@@ -10,10 +10,13 @@
     "test:e2e": "node test/e2e.mjs",
     "test:e2e:like-safari": "LIKE_SAFARI=1 node test/e2e.mjs",
     "test:firefox": "node test/e2e-firefox.mjs",
+    "test:webkit": "node test/e2e-webkit.mjs",
     "build": "node scripts/build.mjs",
     "build:safari": "sh scripts/safari.sh",
+    "build:safari:store": "sh scripts/safari.sh --store",
     "icons": "node scripts/make-icons.mjs",
-    "assets": "node scripts/make-assets.mjs"
+    "assets": "node scripts/make-assets.mjs",
+    "video": "node scripts/make-video.mjs"
   },
   "devDependencies": {
     "puppeteer": "^26.1.0"

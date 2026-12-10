@@ -97,13 +97,19 @@ the signed add-on from addons.mozilla.org.
 **Safari** (26.2 or later, on a Mac with Xcode)
 
 1. `npm run build:safari` writes an Xcode project to `build/safari/`.
-2. Open it, choose the *Forward Tree (macOS)* scheme and run it.
+2. Open it, choose the *Forward Tree (macOS)* scheme and run it. The app that
+   opens says whether the extension is on, and has a small tree to try.
 3. In Safari's settings, turn on *Show features for web developers* under
    Advanced, then **Allow unsigned extensions** under Developer, and enable
    Forward Tree under Extensions.
 
-The Safari build is converted and compiled in CI, but it has not been tried in
-Safari itself yet, on macOS or iOS: see [Limits](#limits).
+The Safari build goes through its scenarios in WebKit's web-extension engine,
+the one Safari is built on, but it has not been tried in Safari itself yet, on
+macOS or iOS: see [Limits](#limits).
+
+The edition for the App Store (`npm run build:safari:store`) is the same
+extension without the links for supporting the project: there it is sold, for
+one payment. Building it yourself, as above, stays free.
 
 The tree starts with the pages you visit after installing; history from before
 is picked up as you move through it.
@@ -198,10 +204,11 @@ extensions carries them to your other devices.
   Safari are that recent because the extension relies on the
   [Navigation API](https://developer.mozilla.org/docs/Web/API/Navigation_API)
   to recognise history entries.
-- **Safari has not been tested running.** The extension converts, the app
-  compiles, and the code written for Safari passes the Chrome tests on a copy
-  of the extension stripped of what Safari lacks; behaviour in Safari itself,
-  on macOS and iOS, is unverified.
+- **Safari itself has not been tested.** The extension converts, the macOS and
+  iOS apps compile, and the Safari build passes its scenarios in WebKit's
+  web-extension engine (`npm run test:webkit`), the one Safari is built on.
+  What Safari adds around that engine (its toolbar, its popup, its settings,
+  real key presses), on macOS and iOS, is unverified.
 - **No hand-made order.** The settings sort by time or title; dragging branches
   into an order of your own is not offered, because a tab's branches change
   with every click.
@@ -228,10 +235,13 @@ npm test               # the tree's logic and the settings (node --test)
 npm run test:e2e       # the extension in a real Chrome: clicks, Back, popup, settings
 npm run test:e2e:like-safari   # the same, without the browser APIs Safari lacks
 npm run test:firefox   # the same add-on in Firefox (once: npx puppeteer browsers install firefox)
+npm run test:webkit    # the Safari build in WebKit's extension engine (macOS 15.4 or later, with Xcode)
 npm run build          # dist/<browser>/ and dist/forward-tree-<browser>-<version>.zip
 npm run build:safari   # the Xcode project for Safari, in build/safari/ (macOS with Xcode)
+npm run build:safari:store   # the same for the App Store, in build/safari-store/
 npm run icons          # redraw src/icons/ from scripts/make-icons.mjs
 npm run assets         # retake the pictures of the README, the site and the store listings
+npm run video          # film the promotional video (needs ffmpeg)
 ```
 
 CI ([`ci.yml`](.github/workflows/ci.yml)) runs all of this on every push and
@@ -252,10 +262,12 @@ src/               the extension: load this folder unpacked
   options.*        the settings page
   settings.js      the settings: defaults, validation, storage
   ui.*             what popup and options share: colours, texts, links
+  edition.js       whether this build asks for support (the App Store one does not)
   _locales/        English and Italian
   icons/           drawn by scripts/make-icons.mjs
-scripts/           build, packaging, icons, screenshots, the Safari wrapper
-test/              unit tests (*.test.mjs) and browser tests (e2e*.mjs)
+safari/            the window of the Safari app: how to turn the extension on, and a tree to try
+scripts/           build, packaging, icons, screenshots, the video, the Safari wrapper
+test/              unit tests (*.test.mjs), browser tests (e2e*.mjs), a stand-in for Safari (webkit-host.swift)
 site/              the website, published as it is to GitHub Pages
 docs/              how it works, shortcuts, privacy policy, publishing
 ```

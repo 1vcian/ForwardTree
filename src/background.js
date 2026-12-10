@@ -54,35 +54,57 @@ function queue(tabId, job) {
  * replaceState. Pages we may not read (chrome://, the Web Store) and browsers
  * without the Navigation API answer null, and the tree falls back to comparing URLs.
  */
-function probe(tabId, documentId) {
-  // Chrome names the exact document, so a page that is already navigating away
-  // cannot answer for the next one. Firefox and Safari only have the frame.
-  const target = documentId ? { tabId, documentIds: [documentId] } : { tabId, frameIds: [0] };
-  const answer = chrome.scripting
-    .executeScript({
-      target,
-      injectImmediately: true,
-      args: [!SEES_MOVES_IN_PAGE],
-      func: (watch) => {
-        const nav = window.navigation;
-        if (!nav?.currentEntry) return null;
-        const entry = () => ({ key: nav.currentEntry.key, index: nav.currentEntry.index, keys: nav.entries().map((e) => e.key) });
-        if (watch && !globalThis.forwardTreeWatches) {
-          // Once per document: report its pushState, replaceState and #fragment moves.
-          globalThis.forwardTreeWatches = true;
-          nav.addEventListener('currententrychange', (e) => {
-            if (!e.navigationType) return; // only the entry's state changed
-            chrome.runtime.sendMessage({ type: 'moved', url: location.href, how: e.navigationType, page: entry() }).catch(() => {});
-          });
-        }
-        // `first` is the entry this document started in, `url` where it is now.
-        return { ...entry(), type: nav.activation?.navigationType ?? null, first: nav.activation?.entry?.key ?? null, url: location.href };
-      },
-    })
-    .then(([frame]) => frame?.result ?? null)
-    .catch(() => null);
+function probe(tabId, documentId, url) {
+  const ask = async (target) => {
+    const frames = await chrome.scripting.executeScript({ target, injectImmediately: true, args: [!SEES_MOVES_IN_PAGE], func: readEntry });
+    return frames.length ? { page: frames[0].result ?? null } : null;
+  };
+  const answer = (async () => {
+    // Firefox only has the frame.
+    if (!documentId) return (await ask({ tabId, frameIds: [0] }))?.page ?? null;
+    // Chrome names the exact document, so a page that is already navigating
+    // away cannot answer for the next one.
+    const named = await ask({ tabId, documentIds: [documentId] });
+    if (named) return named.page;
+    // Safari, for a page it brings back from its cache on Back and Forward,
+    // names the document that is being left, and nobody answers. (Chrome
+    // rejects an id it does not know: that ends in the catch below.) Ask the
+    // frame then, and believe it only if its document began at this address.
+    const page = (await ask({ tabId, frameIds: [0] }))?.page ?? null;
+    return (page?.began ?? page?.url) === url ? page : null;
+  })().catch(() => null);
   const giveUp = new Promise((resolve) => setTimeout(resolve, PROBE_MS, null));
   return Promise.race([answer, giveUp]);
+}
+
+/** Runs in the page: which history entry it is. With `watch`, it also starts reporting the moves inside the page. */
+function readEntry(watch) {
+  const nav = window.navigation;
+  if (!nav) return null;
+  // Safari does not enter what history.pushState() adds in the list of the
+  // Navigation API: on such an entry there is no current entry at all.
+  const entry = () => ({ key: nav.currentEntry?.key ?? null, index: nav.currentEntry?.index ?? -1, keys: nav.entries().map((e) => e.key) });
+  if (watch && !globalThis.forwardTreeWatches) {
+    // Once per document: report its pushState, replaceState and #fragment moves.
+    // `currententrychange` says so when the list follows the move; when it does
+    // not, the end of a navigation that stayed in this document does.
+    globalThis.forwardTreeWatches = true;
+    let under = null; // the kind of the move under way, until it is reported
+    const report = (how) => {
+      under = null;
+      chrome.runtime.sendMessage({ type: 'moved', url: location.href, how, page: entry() }).catch(() => {});
+    };
+    const ended = () => under && report(under);
+    nav.addEventListener('navigate', (e) => (under = e.destination.sameDocument ? e.navigationType : null));
+    nav.addEventListener('currententrychange', (e) => e.navigationType && report(e.navigationType)); // without a type, only the entry's state changed
+    nav.addEventListener('navigatesuccess', ended);
+    nav.addEventListener('navigateerror', ended);
+  }
+  // `first` is the entry this document started in and `began` its address; `url` is where it is now.
+  const first = nav.activation?.entry;
+  const type = nav.activation?.navigationType ?? null;
+  if (!nav.currentEntry && !type) return null;
+  return { ...entry(), type, first: first?.key ?? null, began: first?.url ?? null, url: location.href };
 }
 
 /** Feed one navigation to the tab's tree, with what the page says about its history entry. */
@@ -95,7 +117,9 @@ function feed(tabId, ev, ask) {
     // Then the entry the document started in is recorded, and the move after it.
     const early = !SEES_MOVES_IN_PAGE && !ev.sameDoc && page?.first && (page.first !== page.key || page.url !== ev.url);
     const index = early ? page.keys.indexOf(page.first) : page?.index;
-    tree.apply(st, { ...ev, key: early ? page.first : page?.key, type: ev.sameDoc ? null : page?.type, keys: page?.keys, index });
+    // How the document was reached says nothing about a later move inside it: only the page's own report does.
+    const type = ev.sameDoc ? (ev.how ?? null) : page?.type;
+    tree.apply(st, { ...ev, key: early ? page.first : page?.key, type, keys: page?.keys, index });
     if (early) {
       tree.apply(st, { url: page.url, time: ev.time, sameDoc: true, back: false, reload: false, redirect: null, key: page.key, type: null, keys: page.keys, index: page.index });
     }
@@ -119,7 +143,7 @@ function record(sameDoc) {
       reload: d.transitionType === 'reload',
       redirect: flags.includes('server_redirect') ? 'server' : flags.includes('client_redirect') ? 'client' : null,
     };
-    feed(d.tabId, ev, () => probe(d.tabId, d.documentId));
+    feed(d.tabId, ev, () => probe(d.tabId, d.documentId, d.url));
   };
 }
 
@@ -129,9 +153,9 @@ chrome.webNavigation.onReferenceFragmentUpdated?.addListener(record(true));
 
 /** The same, for a move reported by the page (see probe()). */
 function moved(tabId, { url, how, page }) {
-  const sane = typeof url === 'string' && typeof page?.key === 'string' && Array.isArray(page.keys);
+  const sane = typeof url === 'string' && ['push', 'replace', 'traverse'].includes(how) && Array.isArray(page?.keys);
   if (!sane) return;
-  feed(tabId, { url, time: Date.now(), sameDoc: true, back: how === 'traverse', reload: how === 'reload', redirect: null }, () => page);
+  feed(tabId, { url, time: Date.now(), sameDoc: true, back: how === 'traverse', reload: false, redirect: null, how }, () => page);
 }
 
 // A navigation that failed never commits: forget that we were waiting for it.

@@ -1,0 +1,367 @@
+/* The site uses the extension's own colours (src/ui.css) and follows the
+   visitor's light or dark scheme, as the popup does. */
+
+:root {
+  color-scheme: light dark;
+  --accent: #1a9c5b;
+  --on-accent: #ffffff;
+  --bg: light-dark(#ffffff, #1f2023);
+  --surface: light-dark(#f5f6f8, #292b2f);
+  --text: light-dark(#1f1f1f, #e3e3e3);
+  --muted: light-dark(#6b6f76, #9aa0a6);
+  --line: light-dark(#d5d8dd, #4a4d52);
+  --hover: light-dark(#eef0f3, #34363a);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+main,
+footer {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* --- top --- */
+
+.top {
+  padding: 72px 0 8px;
+}
+
+.top img {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+
+h1 {
+  margin: 20px 0 0;
+  font-size: 40px;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--hover);
+}
+
+.button.main {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.main:hover {
+  filter: brightness(1.08);
+}
+
+.small {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* --- the popup, as it looks --- */
+
+.shot {
+  margin: 48px 0 0;
+  padding: 28px 20px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.4));
+}
+
+/* --- sections --- */
+
+section {
+  margin: 56px 0 0;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+p {
+  margin: 0 0 12px;
+  text-wrap: pretty;
+}
+
+.states {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.states li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.states li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.state {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.state img {
+  width: 16px;
+  height: 16px;
+}
+
+.state b {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  min-width: 14px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: #5f6368;
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+th,
+td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+thead th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+tbody th {
+  white-space: normal;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 13px;
+  text-align: center;
+}
+
+code {
+  font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* --- bottom --- */
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: 72px;
+  padding-top: 20px;
+  padding-bottom: 48px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--text);
+}
+
+footer svg {
+  width: 15px;
+  height: 15px;
+}
+
+footer .heart {
+  color: #db61a2;
+}
+
+footer .cup {
+  color: #b7791f;
+}
+
+footer .end {
+  margin-left: auto;
+}
+
+/* --- the privacy page --- */
+
+.page h1 {
+  font-size: 30px;
+}
+
+.page h2 {
+  margin-top: 36px;
+}
+
+.page ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.page li {
+  margin-bottom: 6px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.back img {
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 520px) {
+  .top {
+    padding-top: 44px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+
+  footer .end {
+    margin-left: 0;
+  }
+
+  /* The table of shortcuts becomes one block per shortcut. */
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody th,
+  tbody td {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 0;
+    border: 0;
+  }
+
+  tbody td::before {
+    content: attr(data-os);
+    margin-right: auto;
+    color: var(--muted);
+    font-size: 13px;
+    white-space: normal;
+  }
+}

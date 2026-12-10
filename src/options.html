@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forward Tree</title>
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon-48.png" alt="" width="32" height="32" />
+      <h1 data-text="optTitle"></h1>
+      <p id="status" role="status"></p>
+    </header>
+
+    <form id="form">
+      <section>
+        <h2 data-text="optShortcuts"></h2>
+        <div class="field command" data-command="_execute_action">
+          <div>
+            <span data-text="optCommandForward"></span>
+            <p class="hint" data-text="optCommandForwardHint"></p>
+          </div>
+          <div class="right"><kbd></kbd><button type="button" class="change"></button><button type="button" class="reset" data-text="optCommandReset" hidden></button></div>
+        </div>
+        <div class="field command" data-command="back">
+          <div>
+            <span data-text="optCommandBack"></span>
+            <p class="hint" data-text="optCommandBackHint"></p>
+          </div>
+          <div class="right"><kbd></kbd><button type="button" class="change"></button><button type="button" class="reset" data-text="optCommandReset" hidden></button></div>
+        </div>
+        <p class="hint" id="command-note"></p>
+        <p class="hint" data-text="optCommandNote"></p>
+
+        <h3 data-text="optPopupKeys"></h3>
+        <div class="field"><span data-text="keyDown"></span><button class="key" type="button" data-key="down"></button></div>
+        <div class="field"><span data-text="keyUp"></span><button class="key" type="button" data-key="up"></button></div>
+        <div class="field"><span data-text="keyOpen"></span><button class="key" type="button" data-key="open"></button></div>
+        <div class="field"><span data-text="keyTab"></span><button class="key" type="button" data-key="tab"></button></div>
+        <p class="hint" data-text="optPopupKeysHint"></p>
+      </section>
+
+      <section>
+        <h2 data-text="optAppearance"></h2>
+        <div class="field"><span data-text="optTheme"></span><div class="choice" data-setting="theme"></div></div>
+        <div class="field">
+          <span data-text="optAccent"></span>
+          <div class="swatches" id="accents">
+            <input type="color" name="accent" data-title="optAccentCustom" />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-text="optDisplay"></h2>
+        <div class="field"><span data-text="optLayout"></span><div class="choice" data-setting="layout"></div></div>
+        <div class="field"><span data-text="optDensity"></span><div class="choice" data-setting="density"></div></div>
+        <label class="field"><span data-text="optIcons"></span><input type="checkbox" name="icons" /></label>
+        <label class="field"><span data-text="optTime"></span><input type="checkbox" name="time" /></label>
+        <label class="field"><span data-text="optSeconds"></span><input type="checkbox" name="seconds" /></label>
+        <label class="field"><span data-text="optAddress"></span><input type="checkbox" name="address" /></label>
+      </section>
+
+      <section>
+        <h2 data-text="optSorting"></h2>
+        <div class="field"><span data-text="optSort"></span><div class="choice" data-setting="sort"></div></div>
+        <div class="field"><span data-text="optDepth"></span><div class="choice" data-setting="depth"></div></div>
+      </section>
+
+      <section>
+        <h2 data-text="optBackup"></h2>
+        <p class="hint" data-text="optBackupHint"></p>
+        <div class="buttons">
+          <button id="export" type="button" data-text="optExport"></button>
+          <button id="import" type="button" data-text="optImport"></button>
+          <button id="reset" type="button" data-text="optResetAll"></button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden />
+        </div>
+      </section>
+    </form>
+
+    <footer>
+      <p data-text="optSponsorLine"></p>
+      <p>
+        <a id="sponsor" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="icons/ui.svg#heart" /></svg>
+          <span data-text="sponsor"></span>
+        </a>
+        <a id="coffee" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="icons/ui.svg#coffee" /></svg>
+          <span data-text="coffee"></span>
+        </a>
+        <a id="source" target="_blank" rel="noopener" data-text="optSource"></a>
+        <span id="version"></span>
+      </p>
+    </footer>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

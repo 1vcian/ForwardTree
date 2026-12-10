@@ -1,0 +1,41 @@
+/* Colours and basics shared by the popup and the options page.
+   The theme setting picks the colour scheme; "system" follows the browser. */
+
+:root {
+  color-scheme: light dark;
+  --accent: #1a9c5b;
+  --on-accent: #ffffff;
+  --bg: light-dark(#ffffff, #1f2023);
+  --surface: light-dark(#f5f6f8, #292b2f);
+  --text: light-dark(#1f1f1f, #e3e3e3);
+  --muted: light-dark(#6b6f76, #9aa0a6);
+  --line: light-dark(#d5d8dd, #4a4d52);
+  --hover: light-dark(#eef0f3, #34363a);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.35 system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+svg {
+  display: block;
+  flex: none;
+  width: 15px;
+  height: 15px;
+}

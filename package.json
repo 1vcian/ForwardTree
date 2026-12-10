@@ -1,0 +1,26 @@
+{
+  "name": "forward-tree",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Forward button for your browser that remembers every branch.",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "node test/e2e.mjs",
+    "test:e2e:like-safari": "LIKE_SAFARI=1 node test/e2e.mjs",
+    "test:firefox": "node test/e2e-firefox.mjs",
+    "build": "node scripts/build.mjs",
+    "build:safari": "sh scripts/safari.sh",
+    "icons": "node scripts/make-icons.mjs",
+    "assets": "node scripts/make-assets.mjs"
+  },
+  "devDependencies": {
+    "puppeteer": "^26.1.0"
+  },
+  "repository": "github:1vcian/ForwardTree",
+  "engines": {
+    "node": ">=22.2"
+  },
+  "homepage": "https://1vcian.me/ForwardTree/"
+}

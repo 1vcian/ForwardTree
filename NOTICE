@@ -1,0 +1,11 @@
+Required Notice: Copyright (c) 2026 Lucian Medrihan (https://github.com/1vcian/ForwardTree)
+
+Forward Tree is licensed under the GNU Affero General Public License, version 3
+only (AGPL-3.0-only, see LICENSE). The maintainer can offer other licence terms,
+for example a commercial licence for a closed product, by separate written
+agreement, for the code he holds the copyright in; contributions from others
+stay under AGPL-3.0-only unless their authors agree otherwise.
+
+Forward Tree bundles no third-party code. The tools used to test it and to
+make its pictures (see package.json) are not part of the extension and keep
+their own licences.

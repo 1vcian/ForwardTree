@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy: Forward Tree</title>
+    <meta name="description" content="Forward Tree collects nothing. What it keeps stays in your browser." />
+    <link rel="icon" href="img/arrow.png" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="top">
+        <a class="back" href="./"><img src="img/icon.png" alt="" width="28" height="28" />Forward Tree</a>
+        <h1>Privacy policy</h1>
+        <p class="small">In force from 10 December 2026. The same text is in the repository, at <a href="https://github.com/1vcian/ForwardTree/blob/main/docs/privacy.md">docs/privacy.md</a>.</p>
+      </div>
+
+      <section>
+        <p>
+          Forward Tree does not collect, send, sell or share any data. It has no server, no account, no analytics and no ads. Everything it remembers stays in your browser, and this page lists all of
+          it.
+        </p>
+
+        <h2>What it keeps, and where</h2>
+        <ul>
+          <li>
+            <strong>The pages of each tab.</strong> To draw the tree, the extension remembers the address, the title, the address of the site icon and the time of the pages you visit in a tab. This is
+            kept in the browser's session storage for extensions, which is in memory: it is deleted when you close the tab, and all of it when you close the browser. It is never written to a file by
+            the extension and never leaves the browser.
+          </li>
+          <li>
+            <strong>Your settings.</strong> Theme, colours, layout, sorting and keys are saved in the browser's storage for extension settings. If you have turned on your browser's sync, the browser
+            copies them to your other devices through your own browser account. They contain nothing about the pages you visit.
+          </li>
+        </ul>
+
+        <h2>What it reads from pages</h2>
+        <p>
+          One thing: the identifier that the browser gives to each entry of a tab's history (the Navigation API's entry key), and how the page was reached (a new page, a reload, or Back and Forward).
+          This is how the extension tells "went back to that page" from "opened the same address again". It does not read the content of pages, forms, passwords or cookies. In Safari, which does not tell extensions about the moves a
+          page makes inside itself (as single-page sites do), the extension also listens for the page's own notice of them, and reads the same identifier then.
+        </p>
+
+        <h2>Network</h2>
+        <p>
+          The extension sends nothing anywhere. The only thing it loads is the icon of each site in the tree, shown in the popup: the same icon as on the site's tab, from the address the site declared,
+          usually straight from the browser's cache. That request goes to a site you visited in that tab and carries nothing from the extension. The setting "Site icons" turns it off. The links to
+          GitHub Sponsors, Buy Me a Coffee and the source code open only if you click them.
+        </p>
+
+        <h2>Permissions</h2>
+        <ul>
+          <li><strong>webNavigation</strong>: to know when a tab goes to another page, and whether it was a new page, a redirect, a reload, or Back and Forward.</li>
+          <li>
+            <strong>scripting</strong> and <strong>access to all sites</strong>: to read the history entry identifier described above, on whatever site you are browsing; to tell the browser that
+            leaving a page was your choice, so that its Back button does not skip that page afterwards; and, for the Back shortcut, to load the page you came from in place of the current one.
+          </li>
+          <li><strong>storage</strong>: to keep the tree for the session and your settings.</li>
+        </ul>
+
+        <h2>Private windows</h2>
+        <p>The extension works in private or incognito windows only if you allow it in the browser's settings. There it behaves the same way: the tree is in memory and is gone when the window closes.</p>
+
+        <h2>Changes and contact</h2>
+        <p>
+          If this policy changes, the new text is published here and in the repository, with its history. Questions:
+          <a href="https://github.com/1vcian/ForwardTree/issues">open an issue</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <a href="./">Forward Tree</a>
+      <a href="https://github.com/1vcian/ForwardTree">GitHub</a>
+      <span class="end">AGPL-3.0</span>
+    </footer>
+  </body>
+</html>

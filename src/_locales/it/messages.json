@@ -1,0 +1,221 @@
+{
+  "name": {
+    "message": "Forward Tree"
+  },
+  "description": {
+    "message": "Un pulsante Avanti che ricorda ogni ramo: torna indietro, apri un altro link, poi scegli da che parte andare avanti."
+  },
+  "titleNone": {
+    "message": "Avanti: nessuna pagina"
+  },
+  "titleOne": {
+    "message": "Avanti a $PAGE$",
+    "placeholders": {
+      "page": {
+        "content": "$1"
+      }
+    }
+  },
+  "titleMany": {
+    "message": "Avanti: $COUNT$ rami, clicca per scegliere",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "here": {
+    "message": "Pagina corrente"
+  },
+  "empty": {
+    "message": "Nessuna pagina avanti."
+  },
+  "sponsor": {
+    "message": "Sostieni"
+  },
+  "settings": {
+    "message": "Impostazioni"
+  },
+  "optTitle": {
+    "message": "Impostazioni di Forward Tree"
+  },
+  "optSaved": {
+    "message": "Salvato"
+  },
+  "optShortcuts": {
+    "message": "Scorciatoie da tastiera"
+  },
+  "optCommandUnset": {
+    "message": "Non impostata"
+  },
+  "optCommandChange": {
+    "message": "Cambia…"
+  },
+  "optCommandReset": {
+    "message": "Ripristina"
+  },
+  "optCommandPress": {
+    "message": "Premi la nuova scorciatoia, o Esc per annullare."
+  },
+  "optCommandInvalid": {
+    "message": "Questa combinazione non si può usare. Combina Ctrl o Alt (⌘ o ⌃ su Mac) con una lettera, una cifra o una freccia."
+  },
+  "optCommandFixed": {
+    "message": "Questo browser non permette alle estensioni di cambiare la scorciatoia."
+  },
+  "optPopupKeys": {
+    "message": "Dentro l'albero"
+  },
+  "keyDown": {
+    "message": "Pagina successiva"
+  },
+  "keyUp": {
+    "message": "Pagina precedente"
+  },
+  "keyOpen": {
+    "message": "Apri"
+  },
+  "keyTab": {
+    "message": "Apri in una nuova scheda"
+  },
+  "optKeyPress": {
+    "message": "Premi un tasto…"
+  },
+  "optPopupKeysHint": {
+    "message": "Invio apre sempre la pagina selezionata ed Esc chiude l'albero."
+  },
+  "optAppearance": {
+    "message": "Aspetto"
+  },
+  "optTheme": {
+    "message": "Tema"
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeLight": {
+    "message": "Chiaro"
+  },
+  "themeDark": {
+    "message": "Scuro"
+  },
+  "optAccent": {
+    "message": "Colore d'accento"
+  },
+  "optAccentCustom": {
+    "message": "Colore personalizzato"
+  },
+  "optDisplay": {
+    "message": "Visualizzazione"
+  },
+  "optLayout": {
+    "message": "Disposizione"
+  },
+  "layoutTree": {
+    "message": "Albero"
+  },
+  "layoutList": {
+    "message": "Elenco"
+  },
+  "optDensity": {
+    "message": "Densità"
+  },
+  "densityComfortable": {
+    "message": "Comoda"
+  },
+  "densityCompact": {
+    "message": "Compatta"
+  },
+  "optIcons": {
+    "message": "Icone dei siti"
+  },
+  "optTime": {
+    "message": "Orario della visita"
+  },
+  "optSeconds": {
+    "message": "Secondi nell'orario"
+  },
+  "optAddress": {
+    "message": "Indirizzo sotto il titolo"
+  },
+  "optSorting": {
+    "message": "Ordinamento e filtro"
+  },
+  "optSort": {
+    "message": "Ordine"
+  },
+  "sortOldest": {
+    "message": "Dal meno recente"
+  },
+  "sortNewest": {
+    "message": "Dal più recente"
+  },
+  "sortTitle": {
+    "message": "Per titolo"
+  },
+  "optDepth": {
+    "message": "Pagine mostrate"
+  },
+  "depthAll": {
+    "message": "Tutte le pagine avanti"
+  },
+  "depthNext": {
+    "message": "Solo il passo successivo"
+  },
+  "optBackup": {
+    "message": "Backup"
+  },
+  "optBackupHint": {
+    "message": "Le impostazioni sono salvate nel profilo del browser. Con un file puoi portarle in un altro browser."
+  },
+  "optExport": {
+    "message": "Esporta"
+  },
+  "optImport": {
+    "message": "Importa…"
+  },
+  "optResetAll": {
+    "message": "Ripristina predefinite"
+  },
+  "optImported": {
+    "message": "Impostazioni importate"
+  },
+  "optImportFailed": {
+    "message": "Non è un file di impostazioni di Forward Tree"
+  },
+  "optSponsorLine": {
+    "message": "Forward Tree è gratuito e open source, senza pubblicità né tracciamento. Sostenerlo è del tutto facoltativo."
+  },
+  "optSource": {
+    "message": "Codice sorgente"
+  },
+  "optVersion": {
+    "message": "Versione $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "coffee": {
+    "message": "Offrimi un caffè"
+  },
+  "commandBack": {
+    "message": "Indietro, alla pagina da cui questa è stata aperta"
+  },
+  "optCommandForward": {
+    "message": "Avanti"
+  },
+  "optCommandForwardHint": {
+    "message": "Il pulsante nella barra: va avanti, oppure apre l'albero quando c'è più di una strada."
+  },
+  "optCommandBack": {
+    "message": "Indietro"
+  },
+  "optCommandBackHint": {
+    "message": "Va alla pagina da cui quella corrente è stata aperta, anche dopo aver scelto una pagina in profondità nell'albero."
+  },
+  "optCommandNote": {
+    "message": "Le scorciatoie sono gestite dal browser prima della pagina: una che serve anche per scrivere, come ⌘← e ⌘→ su Mac, smette di funzionare nei campi di testo."
+  }
+}

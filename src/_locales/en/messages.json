@@ -1,0 +1,221 @@
+{
+  "name": {
+    "message": "Forward Tree"
+  },
+  "description": {
+    "message": "A Forward button that remembers every branch: go back, open another link, then choose which way to go forward."
+  },
+  "titleNone": {
+    "message": "Forward: no page ahead"
+  },
+  "titleOne": {
+    "message": "Forward to $PAGE$",
+    "placeholders": {
+      "page": {
+        "content": "$1"
+      }
+    }
+  },
+  "titleMany": {
+    "message": "Forward: $COUNT$ branches, click to choose",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "here": {
+    "message": "Current page"
+  },
+  "empty": {
+    "message": "No page ahead."
+  },
+  "sponsor": {
+    "message": "Sponsor"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "optTitle": {
+    "message": "Forward Tree settings"
+  },
+  "optSaved": {
+    "message": "Saved"
+  },
+  "optShortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "optCommandUnset": {
+    "message": "Not set"
+  },
+  "optCommandChange": {
+    "message": "Change…"
+  },
+  "optCommandReset": {
+    "message": "Reset"
+  },
+  "optCommandPress": {
+    "message": "Press the new shortcut, or Esc to cancel."
+  },
+  "optCommandInvalid": {
+    "message": "That combination cannot be used. Combine Ctrl or Alt (⌘ or ⌃ on a Mac) with a letter, a digit or an arrow."
+  },
+  "optCommandFixed": {
+    "message": "This browser does not let extensions change their shortcut."
+  },
+  "optPopupKeys": {
+    "message": "Inside the tree"
+  },
+  "keyDown": {
+    "message": "Next page"
+  },
+  "keyUp": {
+    "message": "Previous page"
+  },
+  "keyOpen": {
+    "message": "Open"
+  },
+  "keyTab": {
+    "message": "Open in a new tab"
+  },
+  "optKeyPress": {
+    "message": "Press a key…"
+  },
+  "optPopupKeysHint": {
+    "message": "Enter always opens the selected page and Esc closes the tree."
+  },
+  "optAppearance": {
+    "message": "Appearance"
+  },
+  "optTheme": {
+    "message": "Theme"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "optAccent": {
+    "message": "Accent colour"
+  },
+  "optAccentCustom": {
+    "message": "Custom colour"
+  },
+  "optDisplay": {
+    "message": "Display"
+  },
+  "optLayout": {
+    "message": "Layout"
+  },
+  "layoutTree": {
+    "message": "Tree"
+  },
+  "layoutList": {
+    "message": "Flat list"
+  },
+  "optDensity": {
+    "message": "Density"
+  },
+  "densityComfortable": {
+    "message": "Comfortable"
+  },
+  "densityCompact": {
+    "message": "Compact"
+  },
+  "optIcons": {
+    "message": "Site icons"
+  },
+  "optTime": {
+    "message": "Time of the visit"
+  },
+  "optSeconds": {
+    "message": "Seconds in the visit time"
+  },
+  "optAddress": {
+    "message": "Address under the title"
+  },
+  "optSorting": {
+    "message": "Sorting and filtering"
+  },
+  "optSort": {
+    "message": "Order"
+  },
+  "sortOldest": {
+    "message": "Oldest first"
+  },
+  "sortNewest": {
+    "message": "Most recent first"
+  },
+  "sortTitle": {
+    "message": "By title"
+  },
+  "optDepth": {
+    "message": "Pages shown"
+  },
+  "depthAll": {
+    "message": "Every page ahead"
+  },
+  "depthNext": {
+    "message": "Only the next step"
+  },
+  "optBackup": {
+    "message": "Backup"
+  },
+  "optBackupHint": {
+    "message": "Settings are saved in your browser profile. A file lets you move them to another browser."
+  },
+  "optExport": {
+    "message": "Export"
+  },
+  "optImport": {
+    "message": "Import…"
+  },
+  "optResetAll": {
+    "message": "Restore defaults"
+  },
+  "optImported": {
+    "message": "Settings imported"
+  },
+  "optImportFailed": {
+    "message": "That is not a Forward Tree settings file"
+  },
+  "optSponsorLine": {
+    "message": "Forward Tree is free and open source, with no ads and no tracking. Supporting it is entirely optional."
+  },
+  "optSource": {
+    "message": "Source code"
+  },
+  "optVersion": {
+    "message": "Version $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "coffee": {
+    "message": "Buy me a coffee"
+  },
+  "commandBack": {
+    "message": "Back, to the page this one was opened from"
+  },
+  "optCommandForward": {
+    "message": "Forward"
+  },
+  "optCommandForwardHint": {
+    "message": "The toolbar button: goes forward, or opens the tree when there is more than one way."
+  },
+  "optCommandBack": {
+    "message": "Back"
+  },
+  "optCommandBackHint": {
+    "message": "Goes to the page the current one was opened from, even after picking a page deep in the tree."
+  },
+  "optCommandNote": {
+    "message": "Shortcuts are handled by the browser before the page: one that is also used for typing, such as ⌘← and ⌘→ on a Mac, stops working in text fields."
+  }
+}

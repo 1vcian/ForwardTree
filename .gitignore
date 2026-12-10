@@ -1,0 +1,8 @@
+node_modules/
+dist/
+build/
+.DS_Store
+
+# Working material for the store submissions (texts, guides, screenshots at
+# each store's sizes). `npm run assets` writes its pictures there.
+store-assets/

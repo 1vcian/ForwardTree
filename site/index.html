@@ -9,6 +9,7 @@
     <meta property="og:description" content="A Forward button that remembers every branch." />
     <link rel="icon" href="img/arrow.png" />
     <link rel="stylesheet" href="site.css" />
+    <script src="demo.js" defer></script>
   </head>
   <body>
     <main>
@@ -28,12 +29,53 @@
         <p class="small">For Chrome, Edge, Brave and other Chromium browsers, Firefox and Safari. Free and open source.</p>
       </div>
 
-      <div class="shot">
-        <picture>
-          <source srcset="img/popup-dark.png" media="(prefers-color-scheme: dark)" />
-          <img src="img/popup-light.png" width="360" alt="The Forward Tree popup: the page you are on, and under it the pages you opened from it, as a tree, each with its site icon and the time you visited it." />
-        </picture>
-      </div>
+      <!-- A browser with five pages and the tree the extension would keep for
+           it, to try: demo.js. It is shown once that script has run. -->
+      <section id="try" aria-labelledby="try-title" hidden>
+        <div class="try-head">
+          <h2 id="try-title">Try it here</h2>
+          <button id="demo-restart" type="button" hidden>Start over</button>
+        </div>
+
+        <!-- The arrow of the toolbar button, drawn as in scripts/make-icons.mjs. -->
+        <svg class="defs" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#16a34a" />
+              <stop offset="1" stop-color="#0891b2" />
+            </linearGradient>
+            <symbol id="arrow" viewBox="0 0 16 16">
+              <path opacity="0.45" d="M3.6 3.6 8 8l-4.4 4.4" />
+              <path d="M2.6 8h10.6M8.1 2.9 13.2 8l-5.1 5.1" />
+            </symbol>
+            <symbol id="chevron" viewBox="0 0 16 16">
+              <path d="M9.8 3.2 5 8l4.8 4.8" />
+            </symbol>
+          </defs>
+        </svg>
+
+        <div class="browser">
+          <div class="bar">
+            <button id="demo-back" class="tool" type="button" aria-label="Back" title="Back">
+              <svg aria-hidden="true" stroke="currentColor"><use href="#chevron" /></svg>
+            </button>
+            <button id="demo-forward" class="tool" type="button" aria-label="Forward Tree" title="Forward Tree" aria-haspopup="true" aria-expanded="false">
+              <svg aria-hidden="true" stroke="url(#brand)"><use href="#arrow" /></svg>
+              <span id="demo-badge" class="badge" hidden></span>
+            </button>
+            <div class="address">
+              <span id="demo-favicon" class="favicon"></span>
+              <span id="demo-address"></span>
+            </div>
+          </div>
+          <div class="view">
+            <div id="demo-page" class="webpage"></div>
+            <div id="demo-popup" class="popup" hidden></div>
+          </div>
+        </div>
+
+        <p id="demo-hint" class="coach" aria-live="polite"></p>
+      </section>
 
       <section>
         <h2>One button</h2>
@@ -52,6 +94,12 @@
             <span>Several ways forward. A click opens the tree: pick one with the mouse or the arrow keys.</span>
           </li>
         </ul>
+        <div class="shot">
+          <picture>
+            <source srcset="img/popup-dark.png" media="(prefers-color-scheme: dark)" />
+            <img src="img/popup-light.png" width="360" alt="The Forward Tree popup: the page you are on, and under it the pages you opened from it, as a tree, each with its site icon and the time you visited it." />
+          </picture>
+        </div>
       </section>
 
       <section>
@@ -77,7 +125,10 @@
             </tr>
           </tbody>
         </table>
-        <p class="small">Neither is taken by the browser. You can change both: in Chrome at <code>chrome://extensions/shortcuts</code>, in Firefox from the extension's own settings.</p>
+        <p class="small">
+          Neither is taken by the browser. Chrome and Firefox let you change both: Chrome at <code>chrome://extensions/shortcuts</code>, Firefox from the extension's own settings. Safari has no setting for
+          an extension's shortcuts: on a Mac they stay as they are, and on an iPhone there are none.
+        </p>
       </section>
 
       <section>

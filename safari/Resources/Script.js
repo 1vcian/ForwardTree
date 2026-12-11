@@ -179,6 +179,9 @@ $('open-settings').addEventListener('click', () => {
 //
 // A browser with five pages and the tree the extension would keep for it: every
 // page opened from another is a branch of it, and going back cuts nothing off.
+//
+// The site has the same model, in its own words (site/demo.js): what changes
+// in one belongs in the other.
 
 const LINKS = { search: ['loop', 'ten', 'train'], loop: ['map'], map: [], ten: [], train: [] };
 const SITE = { search: 'search', loop: 'trails', map: 'trails', ten: 'journal', train: 'rail' };

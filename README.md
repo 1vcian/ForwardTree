@@ -39,6 +39,10 @@ something to choose.
 It is free, it has no dependencies, and nothing it remembers leaves your
 browser.
 
+You can try it before installing anything: the
+[website](https://1vcian.me/ForwardTree/) has a small browser with a working
+tree.
+
 <p align="center">
   <img src="docs/assets/screenshot-tree.png" alt="The tree open under the toolbar button: the search page, and under it the three pages opened from it, one of them with a page of its own, each with its site icon and the time of the visit." width="760">
 </p>
@@ -276,7 +280,7 @@ src/               the extension: load this folder unpacked
 safari/            the window of the Safari app: how to turn the extension on, and a tree to try
 scripts/           build, packaging, icons, screenshots, the video, the Safari wrapper
 test/              unit tests (*.test.mjs), browser tests (e2e*.mjs), a stand-in for Safari (webkit-host.swift)
-site/              the website, published as it is to GitHub Pages
+site/              the website, with the same tree to try, published as it is to GitHub Pages
 docs/              how it works, shortcuts, privacy policy, publishing
 ```
 

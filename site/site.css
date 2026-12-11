@@ -11,6 +11,8 @@
   --muted: light-dark(#6b6f76, #9aa0a6);
   --line: light-dark(#d5d8dd, #4a4d52);
   --hover: light-dark(#eef0f3, #34363a);
+  --link: light-dark(#1558d6, #8ab4f8);
+  --seen: light-dark(#6b3fa0, #c58af9);
 }
 
 * {
@@ -119,7 +121,7 @@ h1 {
 /* --- the popup, as it looks --- */
 
 .shot {
-  margin: 48px 0 0;
+  margin: 28px 0 0;
   padding: 28px 20px;
   border-radius: 14px;
   background: var(--surface);
@@ -134,6 +136,395 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 10px;
   box-shadow: 0 10px 30px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.4));
+}
+
+/* --- the model to try (demo.js): a small browser, and the tree as the popup draws it --- */
+
+.try-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+}
+
+.try-head h2 {
+  margin: 0;
+}
+
+/* Start over, written as the page writes its links. */
+.try-head button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.2; /* no taller than the heading: the line keeps its height when this appears */
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.try-head button:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.browser {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg);
+  box-shadow: 0 10px 30px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.4));
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+.browser button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent; /* they have a look of their own when pressed */
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 10px 10px 0 0;
+  background: var(--surface);
+}
+
+.tool {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+}
+
+.tool:hover:not(:disabled),
+.tool[aria-expanded='true'] {
+  background: var(--hover);
+}
+
+.tool:disabled {
+  color: var(--line);
+  cursor: default;
+}
+
+.tool svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tool.dim svg {
+  stroke: var(--line);
+}
+
+.badge {
+  position: absolute;
+  right: -1px;
+  bottom: 0;
+  min-width: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+}
+
+.address {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 30px;
+  margin-left: 4px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 12.5px;
+}
+
+.address span:last-child,
+.row .name,
+.link .title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.favicon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.site-search {
+  border-radius: 50%;
+  background: #3b82f6;
+}
+
+.site-trails {
+  background: #1a9c5b;
+}
+
+.site-journal {
+  background: #f97316;
+}
+
+.site-rail {
+  background: #8b5cf6;
+}
+
+.view {
+  position: relative;
+  height: 268px;
+}
+
+.webpage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 14px 16px;
+  overflow: hidden;
+}
+
+.query {
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 0 0 6px;
+  padding: 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.webpage > .site {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.webpage h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Lines of text that are not there. */
+.lines {
+  width: 86%;
+  height: 52px;
+  margin: 6px 0 8px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(var(--hover) 0 8px, transparent 8px 18px);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1px 8px;
+  align-items: center;
+  margin: 0 -8px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+}
+
+.link:hover {
+  background: var(--hover);
+}
+
+.link .favicon {
+  grid-row: span 2;
+}
+
+.link .site {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.link .title {
+  color: var(--link);
+  font-weight: 500;
+}
+
+.link.seen .title {
+  color: var(--seen);
+}
+
+.popup {
+  position: absolute;
+  top: 5px;
+  left: 8px;
+  width: min(330px, calc(100% - 16px));
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.22);
+  font-size: 13px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+}
+
+.row.here {
+  color: var(--muted);
+}
+
+button.row:hover,
+button.row:focus {
+  background: var(--hover);
+}
+
+.row .name {
+  flex: 1;
+  min-width: 0;
+}
+
+.row time {
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.popup ul {
+  margin: 0 0 0 13.5px;
+  padding: 0;
+  list-style: none;
+}
+
+.popup li {
+  position: relative;
+  padding-left: 10px;
+}
+
+/* The lines of the tree: one down the side of a branch, one across to each page. */
+.popup li::before,
+.popup li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 0 solid var(--line);
+}
+
+.popup li::before {
+  bottom: 0;
+  border-left-width: 1px;
+}
+
+.popup li:last-child::before {
+  bottom: auto;
+  height: 15px;
+}
+
+.popup li::after {
+  width: 8px;
+  height: 15px;
+  border-bottom-width: 1px;
+}
+
+/* What to do next. It keeps the room of its longest hint, two lines here and
+   three on a phone, so the page under it stays still. */
+.coach {
+  min-height: 3.1em;
+  margin: 14px 0 0;
+  font-weight: 550;
+}
+
+@media (max-width: 520px) {
+  .coach {
+    min-height: 4.65em;
+  }
+}
+
+/* A finger needs more room than a mouse pointer. */
+@media (pointer: coarse) {
+  .tool {
+    width: 40px;
+    height: 38px;
+  }
+
+  .address {
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .view {
+    height: 300px;
+  }
+
+  .link .title {
+    font-size: 16px;
+  }
+
+  .popup {
+    font-size: 15px;
+  }
+
+  .row {
+    height: 40px;
+  }
+
+  .popup li:last-child::before,
+  .popup li::after {
+    height: 20px;
+  }
+
+  /* More to touch around Start over, in the same place. */
+  .try-head button {
+    margin: -12px 0;
+    padding: 12px 0 12px 16px;
+  }
 }
 
 /* --- sections --- */

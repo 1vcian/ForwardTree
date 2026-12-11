@@ -53,6 +53,17 @@ sed -i '' \
   -e "s/MACOSX_DEPLOYMENT_TARGET = [^;]*;/MACOSX_DEPLOYMENT_TARGET = 14.0;/" \
   "$project/Forward Tree.xcodeproj/project.pbxproj"
 
+# What the App Store asks of the apps themselves: the Mac one names its
+# category, and both say they bring no encryption of their own, which answers
+# the export question otherwise asked at every upload.
+/usr/libexec/PlistBuddy \
+  -c "Add :LSApplicationCategoryType string public.app-category.utilities" \
+  "$project/macOS (App)/Info.plist"
+for app in "macOS (App)" "iOS (App)"; do
+  /usr/libexec/PlistBuddy \
+    -c "Add :ITSAppUsesNonExemptEncryption bool false" "$project/$app/Info.plist"
+done
+
 if [ "$compile" = yes ]; then
   xcodebuild -project "$project/Forward Tree.xcodeproj" \
     -scheme "Forward Tree (macOS)" -configuration Release \

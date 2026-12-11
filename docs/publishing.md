@@ -102,12 +102,15 @@ support: the sponsor and coffee links are left out of the popup and the
 settings (see [`src/edition.js`](../src/edition.js)). Archive that project for
 the stores; `build/safari/` is the edition anyone can build for themselves.
 
-The converter prints two warnings, both expected. `open_in_tab` is a key Safari
-does not know: it opens the settings page its own way. *Persistent background
-pages are not supported on iOS* is about the background page the Safari build
-uses: in a Manifest V3 extension it is non-persistent unless the manifest says
-otherwise, and saying `"persistent": false` only trades this warning for
-another one about that key.
+The converter warns that Safari does not support two keys of the manifest,
+and both are expected. `open_in_tab`: Safari opens the settings page its own
+way. `persistent`: the Safari build loads its background script from a
+background page and says `"persistent": false`, which a Manifest V3 extension
+has no need to say; but the App Store's check at upload refuses an iOS
+extension with a background page whose manifest does not say it.
+
+That check also limits the extension's description, in every language of
+`_locales/`, to 112 characters.
 
 **Safari itself is tried by hand.** The extension passes its scenarios in
 WebKit's web-extension engine (`npm run test:webkit`), which is not Safari's

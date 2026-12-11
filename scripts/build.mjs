@@ -40,10 +40,12 @@ const TARGETS = {
 
   // Safari: Apple's converter reports that it ignores "type": "module" on the
   // background entry, so the same script is loaded as a module by a small
-  // background page instead. scripts/safari.sh wraps this build in an Xcode project.
+  // background page instead. The App Store's check at upload refuses a
+  // background page on iOS unless the manifest says it is not persistent.
+  // scripts/safari.sh wraps this build in an Xcode project.
   safari: ({ minimum_chrome_version, ...manifest }) => ({
     ...manifest,
-    background: { page: 'background.html' },
+    background: { page: 'background.html', persistent: false },
     browser_specific_settings: {
       safari: { strict_min_version: '26.2' }, // the first Safari with the Navigation API
     },

@@ -4,6 +4,10 @@
 
 ### A Forward button that remembers every branch.
 
+[![Chrome Web Store](https://img.shields.io/badge/Chrome-Web_Store-4285f4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/forward-tree/innipnmfmagelbnpcjppnlghgkllhknc)
+[![Firefox Add-ons](https://img.shields.io/badge/Firefox-Add--ons-ff7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/firefox/addon/forward-tree/)
+[![App Store](https://img.shields.io/badge/Safari-App_Store-0d96f6?style=for-the-badge&logo=safari&logoColor=white)](https://apps.apple.com/app/id6845750097)
+
 [![Website](https://img.shields.io/badge/Website-1vcian.me%2FForwardTree-1a9c5b?style=for-the-badge&logoColor=white)](https://1vcian.me/ForwardTree/)
 [![Download](https://img.shields.io/badge/Download-latest_release-0891b2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/1vcian/ForwardTree/releases/latest)
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub-db61a2?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/1vcian)
@@ -36,8 +40,9 @@ When there is only one page ahead, the button simply goes there, like Forward.
 When there is none, it is dimmed. The tree appears only when there is
 something to choose.
 
-It is free, it has no dependencies, and nothing it remembers leaves your
-browser.
+It is open source, it has no dependencies, and nothing it remembers leaves
+your browser. On Chrome and Firefox it is free; for Safari it is an app on the
+App Store, paid once.
 
 You can try it before installing anything: the
 [website](https://1vcian.me/ForwardTree/) has a small browser with a working
@@ -75,13 +80,23 @@ remembered branch back up the same way you walked it down.
 
 ## Install
 
-On Firefox, install it from
-[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/forward-tree/). The
-other store listings are being prepared: until they are live, install it from
-a [release](https://github.com/1vcian/ForwardTree/releases/latest) or from a
-clone of this repository.
+- **Chrome, Edge, Brave, Vivaldi, Opera** (Chrome 123 or later): from the
+  [Chrome Web Store](https://chromewebstore.google.com/detail/forward-tree/innipnmfmagelbnpcjppnlghgkllhknc).
+- **Firefox** (147 or later): from
+  [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/forward-tree/).
+- **Safari** (26.2 or later) on Mac, iPhone and iPad:
+  [Forward Tree for Safari](https://apps.apple.com/app/id6845750097) on the App Store.
+  There it is sold, for one payment. Everywhere else it is free.
 
-**Chrome, Edge, Brave, Vivaldi, Opera** (Chrome 123 or later)
+The tree starts with the pages you visit after installing; history from before
+is picked up as you move through it.
+
+### Without a store
+
+From a [release](https://github.com/1vcian/ForwardTree/releases/latest) or
+from a clone of this repository.
+
+**Chrome, Edge, Brave, Vivaldi, Opera**
 
 1. Download `forward-tree-chrome-<version>.zip` from the latest release and
    unzip it. From a clone, use the `src/` folder as it is.
@@ -90,10 +105,7 @@ clone of this repository.
 3. Pin the button: the puzzle icon in the toolbar, then the pin next to
    Forward Tree.
 
-**Firefox** (147 or later)
-
-Install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/forward-tree/).
-To run a build of your own instead:
+**Firefox**
 
 1. Download `forward-tree-firefox-<version>.zip`, or run `npm run build` in a
    clone.
@@ -103,7 +115,7 @@ To run a build of your own instead:
 Firefox removes a temporary add-on when it closes; a permanent install needs
 the signed add-on from Firefox Add-ons.
 
-**Safari** (26.2 or later, on a Mac with Xcode)
+**Safari** (on a Mac with Xcode)
 
 1. `npm run build:safari` writes an Xcode project to `build/safari/`.
 2. Open it, choose the *Forward Tree (macOS)* scheme and run it. The app that
@@ -119,9 +131,6 @@ on an iPhone: see [Limits](#limits).
 The edition for the App Store (`npm run build:safari:store`) is the same
 extension without the links for supporting the project: there it is sold, for
 one payment. Building it yourself, as above, stays free.
-
-The tree starts with the pages you visit after installing; history from before
-is picked up as you move through it.
 
 ## Keyboard shortcuts
 
@@ -292,9 +301,10 @@ Bug reports and pull requests are welcome: see
 
 ## Support
 
-Forward Tree is free and open source, with no ads and no telemetry. Bug
-reports and test results help. If you want to support its development, you
-can do it through [GitHub Sponsors](https://github.com/sponsors/1vcian) or
+Forward Tree is free and open source, with no ads and no telemetry; only the
+Safari app on the App Store is sold. Bug reports and test results help. If you
+want to support its development, you can do it through
+[GitHub Sponsors](https://github.com/sponsors/1vcian) or
 [buy me a coffee](https://buymeacoffee.com/1vcian). It is entirely optional.
 
 ## License

@@ -51,6 +51,8 @@ about it.
 
 ### Chrome Web Store
 
+The listing: <https://chromewebstore.google.com/detail/forward-tree/innipnmfmagelbnpcjppnlghgkllhknc>.
+
 Upload `forward-tree-chrome-<version>.zip`. The name and the short description
 come from the package, in English and Italian. Because the extension asks for
 access to all sites, expect the longer review Google announces for broad host
@@ -59,6 +61,8 @@ permissions; the reasons for each permission are in the
 zip works for Microsoft Edge Add-ons.
 
 ### Firefox Add-ons
+
+The listing: <https://addons.mozilla.org/firefox/addon/forward-tree/>.
 
 Upload `forward-tree-firefox-<version>.zip`. To the question about code
 generators, minifiers and bundlers the answer is *no*: the package is `src/`
@@ -73,6 +77,9 @@ AMO runs its linter on the upload. To run the same linter beforehand:
 checks.
 
 ### Safari: Mac App Store and App Store
+
+The listing: <https://apps.apple.com/app/id6845750097>, one app for Mac, iPhone and iPad,
+named *Forward Tree for Safari*.
 
 A Safari extension is distributed inside an app. This needs a Mac with Xcode
 and an Apple Developer Program membership.

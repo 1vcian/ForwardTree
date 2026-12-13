@@ -20,10 +20,6 @@
           You search, open the first result, go back, open the second, go back again. Your browser's Forward now knows only the second one. Forward Tree shows both, in the order you opened them, and
           lets you choose.
         </p>
-        <!-- Points to the model to try, further down: for a page with scripts, as the model is. -->
-        <p class="jump" hidden>
-          <a href="#try"><span class="dot" aria-hidden="true"></span>Try it on this page first <span aria-hidden="true">↓</span></a>
-        </p>
         <div class="actions">
           <a class="button main" data-store="chrome" href="https://chromewebstore.google.com/detail/forward-tree/innipnmfmagelbnpcjppnlghgkllhknc">Add to Chrome</a>
           <a class="button" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/forward-tree/">Add to Firefox</a>
@@ -36,7 +32,6 @@
           // On an iPhone or an iPad every browser is Safari underneath, and only Safari runs extensions.
           // Here, right under the buttons and not in demo.js, so that it runs before they are drawn.
           {
-            document.querySelector('.jump').hidden = false;
             const agent = navigator.userAgent;
             const store = /iPhone|iPad|iPod/.test(agent)
               ? 'safari'
@@ -60,8 +55,9 @@
         </p>
       </div>
 
-      <!-- A browser with five pages and the tree the extension would keep for
-           it, to try: demo.js. It is shown once that script has run. -->
+      <!-- A browser with a search and the pages under it, and the tree the
+           extension would keep for it, to try: demo.js. It is shown once that
+           script has run. -->
       <section id="try" aria-labelledby="try-title" hidden>
         <div class="try-head">
           <h2 id="try-title">Try it here</h2>

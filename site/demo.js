@@ -1,10 +1,10 @@
-// The model to try on the site: a browser with five pages, and the tree the
-// extension would keep for it. Every page opened from another is a branch of
-// it, and going back cuts nothing off.
+// The model to try on the site: a browser with a search and the pages under
+// it, three levels deep, and the tree the extension would keep for it. Every
+// page opened from another is a branch of it, and going back cuts nothing off.
 //
-// The window of the Safari app has the same model, in its own words and in two
-// languages (safari/Resources/Script.js): what changes in one belongs in the
-// other.
+// The window of the Safari app has the same model with fewer pages, in its own
+// words and in two languages (safari/Resources/Script.js): what changes in how
+// one works belongs in the other.
 
 'use strict';
 
@@ -16,19 +16,39 @@
     another: 'Open a different result.',
     press: 'Your browser would remember only the last one. Press the arrow with the number.',
     pick: 'Choose where to go.',
-    done: "That is all it does. Once installed, the same arrow sits in your browser's toolbar.",
+    done: 'That is all it does. Go deeper if you like: the tree keeps every page you open.',
   };
 
-  /** Each page: the site it is on, and its title. */
+  /** The sites: each has an icon of its own colour (.site-… in site.css). */
+  const SITES = { search: 'Search', trails: 'Alpine Trails', journal: 'Mountain Journal', rail: 'Slow Rail', weather: 'Mountain Weather' };
+
+  /** Each page: its site, its title, and the pages it links to. */
   const PAGES = {
-    search: ['Search', 'day hikes in the Dolomites'],
-    loop: ['Alpine Trails', 'Tre Cime loop: route and timing'],
-    map: ['Alpine Trails', 'Tre Cime loop: map and GPX'],
-    ten: ['Mountain Journal', 'Ten day hikes for every level'],
-    train: ['Slow Rail', 'Reaching the Dolomites by train'],
+    search: ['search', 'day hikes in the Dolomites', ['loop', 'ten', 'train', 'weather']],
+
+    loop: ['trails', 'Tre Cime loop: route and timing', ['map', 'hut', 'season']],
+    map: ['trails', 'Tre Cime loop: map and GPX', ['parking', 'lakes']],
+    parking: ['trails', 'Parking at Rifugio Auronzo', []],
+    lakes: ['trails', 'A longer way round, by the lakes', []],
+    hut: ['trails', 'Rifugio Locatelli: lunch with a view', []],
+    season: ['trails', 'When the trail is free of snow', []],
+
+    ten: ['journal', 'Ten day hikes for every level', ['seceda', 'sorapis', 'torri']],
+    seceda: ['journal', 'Seceda: the ridge in every photo', ['cable']],
+    cable: ['journal', 'The cable car from Ortisei', []],
+    sorapis: ['journal', 'Lago di Sorapis: go early', ['croci']],
+    croci: ['journal', 'The path from Passo Tre Croci', []],
+    torri: ['journal', 'Cinque Torri: an easy loop', []],
+
+    train: ['rail', 'Reaching the Dolomites by train', ['night', 'bus']],
+    night: ['rail', 'Night trains to Bolzano', []],
+    bus: ['rail', 'Buses from Dobbiaco to the trails', ['times']],
+    times: ['rail', 'Summer timetable', []],
+
+    weather: ['weather', 'Dolomites: the next five days', ['storms', 'webcams']],
+    storms: ['weather', 'Afternoon storms: when to turn back', []],
+    webcams: ['weather', 'Webcams above 2000 m', []],
   };
-  const LINKS = { search: ['loop', 'ten', 'train'], loop: ['map'], map: [], ten: [], train: [] };
-  const ICON = { search: 'search', loop: 'trails', map: 'trails', ten: 'journal', train: 'rail' };
 
   const $ = (id) => document.getElementById(id);
 
@@ -106,7 +126,7 @@
   /** What each step asks to press, where it is one thing. */
   const CUES = { open: '.link', another: '.link:not(.seen)', back: '#demo-back', press: '#demo-forward' };
 
-  const favicon = (name) => el('span', `favicon site-${ICON[name]}`);
+  const favicon = (name) => el('span', `favicon site-${PAGES[name][0]}`);
 
   /** A line of the tree: the page you are on, or one to go to. */
   function row(page, tag) {
@@ -135,17 +155,17 @@
 
   /** What the page shows: the search with its results, or a title and the links it has. */
   function contents(page) {
-    const [site, heading] = PAGES[page.name];
-    const links = LINKS[page.name].map((name) => {
+    const [site, heading, to] = PAGES[page.name];
+    const links = to.map((name) => {
       const link = el('button', 'link');
       link.type = 'button';
       link.classList.toggle('seen', page.next.some((id) => demo.pages[id].name === name));
-      link.append(favicon(name), el('span', 'site', PAGES[name][0]), el('span', 'title', PAGES[name][1]));
+      link.append(favicon(name), el('span', 'site', SITES[PAGES[name][0]]), el('span', 'title', PAGES[name][1]));
       link.addEventListener('click', () => follow(name));
       return link;
     });
     if (page.name === 'search') return [el('p', 'query', heading), ...links];
-    return [el('p', 'site', site), el('h3', '', heading), el('div', 'lines'), ...links];
+    return [el('p', 'site', SITES[site]), el('h3', '', heading), el('div', 'lines'), ...links];
   }
 
   function draw() {
@@ -158,7 +178,7 @@
     $('demo-badge').hidden = next.length < 2;
     $('demo-badge').textContent = next.length;
 
-    $('demo-favicon').className = `favicon site-${ICON[page.name]}`;
+    $('demo-favicon').className = `favicon site-${PAGES[page.name][0]}`;
     $('demo-address').textContent = title(page);
     $('demo-page').replaceChildren(...contents(page));
 

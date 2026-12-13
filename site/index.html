@@ -21,11 +21,34 @@
           lets you choose.
         </p>
         <div class="actions">
-          <a class="button main" href="https://chromewebstore.google.com/detail/forward-tree/innipnmfmagelbnpcjppnlghgkllhknc">Add to Chrome</a>
-          <a class="button" href="https://addons.mozilla.org/firefox/addon/forward-tree/">Add to Firefox</a>
-          <a class="button" href="https://apps.apple.com/app/id6845750097">Get it for Safari</a>
+          <a class="button main" data-store="chrome" href="https://chromewebstore.google.com/detail/forward-tree/innipnmfmagelbnpcjppnlghgkllhknc">Add to Chrome</a>
+          <a class="button" data-store="firefox" href="https://addons.mozilla.org/firefox/addon/forward-tree/">Add to Firefox</a>
+          <a class="button" data-store="safari" href="https://apps.apple.com/app/id6845750097">Get it for Safari</a>
           <a class="button" href="https://github.com/1vcian/ForwardTree">Source code</a>
         </div>
+        <script>
+          // The green button, and the first, is the one for the browser this page is open in. As written
+          // above it is Chrome's: right for every browser built on Chromium, and for a page without scripts.
+          // On an iPhone or an iPad every browser is Safari underneath, and only Safari runs extensions.
+          // Here, right under the buttons and not in demo.js, so that it runs before they are drawn.
+          {
+            const agent = navigator.userAgent;
+            const store = /iPhone|iPad|iPod/.test(agent)
+              ? 'safari'
+              : /Firefox\//.test(agent)
+                ? 'firefox'
+                : /Safari\//.test(agent) && !/Chrom(e|ium)\/|Android/.test(agent)
+                  ? 'safari'
+                  : 'chrome';
+            const actions = document.currentScript.previousElementSibling;
+            const button = actions.querySelector(`[data-store="${store}"]`);
+            if (!button.classList.contains('main')) {
+              actions.querySelector('.main').classList.remove('main');
+              button.classList.add('main');
+              actions.prepend(button);
+            }
+          }
+        </script>
         <p class="small">
           Free on Chrome, Edge, Brave and other Chromium browsers, and on Firefox. For Safari on Mac, iPhone and iPad it is an app on the App Store, paid once. It is open source: you can also
           <a href="https://github.com/1vcian/ForwardTree#without-a-store">install it without a store</a>.

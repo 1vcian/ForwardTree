@@ -13,6 +13,16 @@
   --hover: light-dark(#eef0f3, #34363a);
   --link: light-dark(#1558d6, #8ab4f8);
   --seen: light-dark(#6b3fa0, #c58af9);
+  /* The model to try, and what points to it: the accent, thinned out. */
+  --try: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  --try-line: color-mix(in srgb, var(--accent) 45%, var(--line));
+  --cue: color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 * {
@@ -86,6 +96,40 @@ h1 {
   margin: 28px 0 0;
 }
 
+/* The way to the model to try, in the model's own colours. */
+.jump {
+  margin: 20px 0 0;
+}
+
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 12px;
+  border: 1px solid var(--try-line);
+  border-radius: 999px;
+  background: var(--try);
+  font-size: 15px;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.jump a:hover {
+  border-color: var(--accent);
+}
+
+.jump .dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.jump + .actions {
+  margin-top: 16px;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -140,16 +184,38 @@ h1 {
 
 /* --- the model to try (demo.js): a small browser, and the tree as the popup draws it --- */
 
+/* It is the one part of the page that can be used, so it is the one that
+   stands out: a panel of its own, a little wider than the text. */
+#try {
+  margin: 44px -16px 0;
+  padding: 20px 16px 8px;
+  border: 1px solid var(--try-line);
+  border-radius: 16px;
+  background: var(--try);
+  scroll-margin-top: 16px;
+}
+
 .try-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  margin: 0 0 12px;
+  margin: 0 0 4px;
 }
 
 .try-head h2 {
   margin: 0;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.try-note {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 15px;
 }
 
 /* Start over, written as the page writes its links. */
@@ -473,11 +539,37 @@ button.row:focus {
   border-bottom-width: 1px;
 }
 
+/* The next thing to press has a ring that breathes. */
+.cue {
+  animation: cue 1.8s ease-out infinite;
+}
+
+@keyframes cue {
+  from {
+    box-shadow: 0 0 0 0 var(--cue);
+  }
+
+  70%,
+  to {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue {
+    animation: none;
+    box-shadow: 0 0 0 2px var(--cue);
+  }
+}
+
 /* What to do next. It keeps the room of its longest hint, two lines here and
-   three on a phone, so the page under it stays still. */
+   three on a phone, so the page under it stays still; a shorter one sits in
+   the middle of that room. */
 .coach {
+  display: flex;
+  align-items: center;
   min-height: 3.1em;
-  margin: 14px 0 0;
+  margin: 8px 0 0;
   font-weight: 550;
 }
 

@@ -94,13 +94,17 @@
     $('demo-forward').focus();
   }
 
-  function hint() {
-    if (demo.open) return HINTS.pick;
-    if (demo.done) return HINTS.done;
-    if (here().next.length > 1) return HINTS.press;
-    if (here().from !== null) return HINTS.back;
-    return here().next.length ? HINTS.another : HINTS.open;
+  /** Where the visitor is in the walk: the name of the hint to show. */
+  function step() {
+    if (demo.open) return 'pick';
+    if (demo.done) return 'done';
+    if (here().next.length > 1) return 'press';
+    if (here().from !== null) return 'back';
+    return here().next.length ? 'another' : 'open';
   }
+
+  /** What each step asks to press, where it is one thing. */
+  const CUES = { open: '.link', another: '.link:not(.seen)', back: '#demo-back', press: '#demo-forward' };
 
   const favicon = (name) => el('span', `favicon site-${ICON[name]}`);
 
@@ -161,8 +165,14 @@
     $('demo-popup').hidden = !demo.open;
     $('demo-popup').replaceChildren(...(demo.open ? [row(page, 'div'), branch(next)] : []));
 
-    $('demo-hint').textContent = hint();
+    const now = step();
+    $('demo-hint').textContent = HINTS[now];
     $('demo-restart').hidden = demo.pages.length === 1;
+
+    // The next thing to press is marked (.cue in site.css). This is the site's
+    // own: on a page with much else to read, it is what says the model works.
+    for (const cue of $('try').querySelectorAll('.cue')) cue.classList.remove('cue');
+    if (CUES[now]) $('try').querySelector(CUES[now]).classList.add('cue');
   }
 
   $('demo-back').addEventListener('click', back);
